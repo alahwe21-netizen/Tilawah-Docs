@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "quranText": {
+    "source": "Tanzil.net",
+    "variant": "quran-uthmani",
+    "sourceVersion": "1.1",
+    "downloadedOn": "2026-12-07",
+    "url": "https://tanzil.net/download/"
+  },
+  "translation": {
+    "id": "id.indonesian",
+    "source": "Indonesian Ministry of Religious Affairs (via Tanzil.net, Last Update: June 4, 2010)",
+    "attribution": "Terjemahan Bahasa Indonesia: Kementerian Agama RI (sumber: Tanzil.net)"
+  },
+  "counts": {
+    "surah": 114,
+    "ayah": 6236
+  },
+  "files": [
+    {
+      "name": "quran-uthmani.json",
+      "sha256": "1b91d853e3bc753483f4ff6f2ef2cc80f3ac64a55c19412b1f30616b78a1285e"
+    },
+    {
+      "name": "quran-simple-clean.json",
+      "sha256": "ba84aef4b264e8d0ac50cf0d6eadf928982ecb726d91ed4a8c03c016ef124a88"
+    },
+    {
+      "name": "id.indonesian.json",
+      "sha256": "cc17876f04e3fce053e400d40d24b1ad421e8958bc8c45acc3b30e6b42f2863a"
+    },
+    {
+      "name": "surahs.json",
+      "sha256": "e79fb192275af700d604dedf0d37e791a4e3bad916cbc95f9a2a1eea1f7d935e"
+    }
+  ],
+  "contentHash": "4f6eb7ae49cf8a164421de84cbe7c2fc7eb2d62979be8b6ae4c302004da6f2a8"
+}

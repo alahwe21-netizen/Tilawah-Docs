@@ -96,3 +96,11 @@ Langkah manual yang perlu dilakukan pemilik proyek:
 4. Plugin `com.google.gms.google-services` dan `com.google.firebase.crashlytics` hanya diterapkan jika `app/google-services.json` tersedia; tanpa file itu build tetap dapat berjalan.
 5. Untuk CI dan fingerprint debug, ikuti [docs/firebase-setup.md](docs/firebase-setup.md).
 6. Verifikasi: `git status` tidak boleh menampilkan `google-services.json`, dan `git ls-files | grep -Ei "google-services|\.jks|\.keystore|\.env"` hanya boleh menampilkan `app/debug.keystore`.
+
+## Data Quran & Manifest (Dibekukan)
+
+Aset data Quran di `app/src/main/assets/quran/` dihasilkan secara deterministik oleh `tools/quran-converter/convert_tanzil.py` dari file XML mentah Tanzil di `tools/quran-converter/source/`.
+
+- Nilai di `app/src/main/assets/quran/manifest.json` telah **dibekukan** setelah verifikasi jumlah (114 surah / 6.236 ayat), SHA-256 per file, dan `contentHash`.
+- **Setiap perubahan atau diff pada `app/src/main/assets/quran/manifest.json` maupun file aset Quran wajib direview manual** dan disertai pembaruan hash serta `QuranAssetIntegrityTest` dalam PR yang sama.
+

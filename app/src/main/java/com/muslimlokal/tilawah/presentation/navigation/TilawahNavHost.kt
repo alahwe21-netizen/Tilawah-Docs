@@ -7,13 +7,16 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.muslimlokal.tilawah.BuildConfig
 import com.muslimlokal.tilawah.presentation.bookmark.BookmarkScreen
+import com.muslimlokal.tilawah.presentation.debug.quran.QuranRenderTestScreen
 import com.muslimlokal.tilawah.presentation.home.HomeScreen
 import com.muslimlokal.tilawah.presentation.quran.list.SurahListScreen
 import com.muslimlokal.tilawah.presentation.quran.reader.QuranReaderScreen
 import com.muslimlokal.tilawah.presentation.quran.search.SearchScreen
 import com.muslimlokal.tilawah.presentation.settings.AboutScreen
 import com.muslimlokal.tilawah.presentation.settings.SettingsScreen
+import com.muslimlokal.tilawah.presentation.startup.StartupScreen
 
 @Composable
 fun TilawahNavHost(
@@ -22,9 +25,12 @@ fun TilawahNavHost(
 ) {
     NavHost(
         navController = navController,
-        startDestination = HomeRoute,
+        startDestination = StartupRoute,
         modifier = modifier,
     ) {
+        composable<StartupRoute> {
+            StartupScreen(onReady = { navController.navigate(HomeRoute) { popUpTo(StartupRoute) { inclusive = true } } })
+        }
         composable<HomeRoute> {
             HomeScreen(
                 onOpenSurahList = { navController.navigate(SurahListRoute) },
@@ -66,6 +72,10 @@ fun TilawahNavHost(
 
         composable<AboutRoute> {
             AboutScreen(onBack = { navController.popBackStack() })
+        }
+
+        if (BuildConfig.DEBUG) {
+            composable<QuranDebugRoute> { QuranRenderTestScreen() }
         }
     }
 }
