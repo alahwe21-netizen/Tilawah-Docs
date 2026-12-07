@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tilawah</string>
+    <string name="app_tagline">Baca, pahami, dekat.</string>
+
+    <string name="action_back">Kembali</string>
+    <string name="action_retry">Coba lagi</string>
+
+    <string name="home_title">Tilawah</string>
+    <string name="home_subtitle">Mulai dengan tenang, tanpa terburu-buru.</string>
+    <string name="home_open_surah_list">Daftar surah</string>
+    <string name="home_open_search">Pencarian</string>
+    <string name="home_open_bookmarks">Bookmark</string>
+    <string name="home_open_settings">Pengaturan</string>
+
+    <string name="surah_list_title">Daftar surah</string>
+    <string name="reader_title">Surah %1$d</string>
+    <string name="search_title">Pencarian</string>
+    <string name="bookmarks_title">Bookmark</string>
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_about">Tentang aplikasi</string>
+    <string name="about_title">Tentang</string>
+    <string name="about_body">Atribusi sumber data, lisensi terjemahan, dan lisensi font akan dilengkapi pada Minggu 8.</string>
+
+    <string name="placeholder_body">Halaman ini akan diisi pada minggu berikutnya.</string>
+
+    <string name="ai_disclaimer">Renungan ini bantuan AI, bukan tafsir. Rujuk ulama untuk pemahaman.</string>
+
+    <string name="error_network">Sepertinya tidak ada koneksi. Bacaanmu tetap aman, coba lagi nanti ya.</string>
+    <string name="error_timeout">Butuh waktu lebih lama dari biasanya. Coba lagi sebentar lagi.</string>
+    <string name="error_pro_required">Fitur ini tersedia di Tilawah Pro.</string>
+    <string name="error_rate_limited">Renungan hari ini sudah banyak. Istirahat sejenak, lanjut besok ya.</string>
+    <string name="error_data_corrupt">Data Quran di perangkat ini tidak lolos pemeriksaan. Mohon instal ulang aplikasi dari Google Play.</string>
+    <string name="error_storage">Tidak bisa menyimpan. Periksa ruang penyimpanan perangkat.</string>
+    <string name="error_ai">Renungan belum bisa disusun saat ini. Coba lagi nanti.</string>
+    <string name="error_unknown">Terjadi kendala. Kami sudah mencatatnya.</string>
+</resources>
