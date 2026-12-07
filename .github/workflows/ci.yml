@@ -37,8 +37,13 @@ jobs:
       # mencoba memasang paket "tools" yang sudah dihapus dari repositori SDK.
       - name: Install Android platform
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMANAGER="$(find "$SDK_ROOT" -type f -name sdkmanager | head -n 1)"
+          echo "sdkmanager: $SDKMANAGER"
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses > /dev/null || true
+            "$SDKMANAGER" "platforms;android-37.2" "build-tools;37.0.0" || true
+          fi
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
