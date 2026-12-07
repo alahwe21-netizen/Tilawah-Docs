@@ -22,7 +22,7 @@ Aturan keras untuk asisten kode diringkas di [CLAUDE.md](CLAUDE.md).
 ## Persyaratan
 
 - JDK 21
-- Android SDK Platform 36 + Build Tools 36.0.0 (`ANDROID_HOME` menunjuk ke SDK)
+- Android SDK Platform 37.0 + Build Tools 37.0.0 (`ANDROID_HOME` menunjuk ke SDK)
 - Gradle dibungkus wrapper (tidak perlu instal Gradle manual)
 
 ## Cara build
@@ -75,3 +75,20 @@ File berikut **tidak boleh** di-commit dan sudah masuk `.gitignore`:
 
 `google-services.json`, `*.jks`, `*.keystore`, `.env`, `local.properties`, `functions/.env*`, `serviceAccount*.json`.
 
+
+## Setup Firebase (manual — belum diotomasi)
+
+Task 1.9 hanya menyiapkan dokumentasi. **Tidak ada** project Firebase yang dibuat otomatis dan **tidak ada** `google-services.json` di repo.
+
+Langkah manual yang perlu dilakukan pemilik proyek:
+
+1. Buat project di [Firebase Console](https://console.firebase.google.com/) (mis. `tilawah-app`), lalu tambahkan aplikasi Android dengan package `com.muslimlokal.tilawah`.
+2. Aktifkan produk yang dibutuhkan roadmap:
+   - **Authentication** — anonymous + Google Sign-In (dipakai untuk Pro/sync/AI, bukan fitur FREE).
+   - **Cloud Firestore** — sinkronisasi Pro pasca-MVP; Security Rules ditulis di Minggu 5-6.
+   - **Cloud Messaging (FCM)** — pengingat, jika diperlukan setelah WorkManager.
+   - **Crashlytics** — non-fatal tanpa data pribadi.
+   - **App Check** — provider Play Integrity untuk melindungi Cloud Functions.
+3. Unduh `google-services.json` dan letakkan di `app/google-services.json`. File ini **tidak** di-commit (sudah ada di `.gitignore`).
+4. Saat dependensi Firebase mulai dipakai (Minggu 5), tambahkan plugin `com.google.gms.google-services` di `app/build.gradle.kts`. Jangan tambahkan plugin sebelum file JSON tersedia, karena build akan gagal.
+5. Verifikasi: `git status` tidak boleh menampilkan `google-services.json`, dan `git ls-files | grep -Ei "google-services|\.jks|\.keystore|\.env"` harus kosong.
