@@ -1,0 +1,11 @@
+Quran Translation — Bahasa Indonesia (id.indonesian)
+Translator: Indonesian Ministry of Religious Affairs (Kementerian Agama RI)
+Language: Indonesian
+ID: id.indonesian
+Last Update: June 4, 2010
+Source: Tanzil.net (https://tanzil.net/trans/)
+
+Catatan verifikasi lisensi (ROADMAP bagian 10):
+Sebelum rilis publik komersial, pastikan kejelasan izin distribusi komersial
+terjemahan Kementerian Agama RI / LPMQ atau gunakan fallback terjemahan dengan
+lisensi distribusi yang telah diverifikasi tertulis.

@@ -56,10 +56,10 @@
 
 | ID | Task | Est. | Blocker | Status |
 |----|------|:----:|:-------:|:------:|
-| 2.1 | Unduh dari https://tanzil.net/download/ : teks `quran-uthmani` (XML) dan `quran-simple-clean` (XML), plus terjemahan Indonesia. **Catat** versi teks, tanggal unduh, URL, dan syarat lisensi ke `manifest.json` dan `assets/licenses/` | 2j | 🚧 | todo |
-| 2.2 | Verifikasi sumber: unduh dua kali (dua sesi), bandingkan hash; cocokkan jumlah surah (114) dan ayat (6.236) dan jumlah ayat per surah dengan metadata resmi Tanzil | 2j | 🚧 | todo |
-| 2.3 | Tulis `tools/quran-converter/convert_tanzil.py` (tanpa normalisasi Unicode; bismillah terpisah; output deterministik; cetak SHA-256 per file + `contentHash`). Jalankan dua kali, pastikan hasil byte-identik | 4j | 🚧 | todo |
-| 2.4 | Isi `manifest.json` dari output script; commit asset + file sumber mentah; **bekukan** (catat di README bahwa diff manifest wajib review manual) | 1j | 🚧 | todo |
+| 2.1 | Unduh dari https://tanzil.net/download/ : teks `quran-uthmani` (XML) dan `quran-simple-clean` (XML), plus terjemahan Indonesia. **Catat** versi teks, tanggal unduh, URL, dan syarat lisensi ke `manifest.json` dan `assets/licenses/` | 2j | 🚧 | done |
+| 2.2 | Verifikasi sumber: unduh dua kali (dua sesi), bandingkan hash; cocokkan jumlah surah (114) dan ayat (6.236) dan jumlah ayat per surah dengan metadata resmi Tanzil | 2j | 🚧 | done |
+| 2.3 | Tulis `tools/quran-converter/convert_tanzil.py` (tanpa normalisasi Unicode; bismillah terpisah; output deterministik; cetak SHA-256 per file + `contentHash`). Jalankan dua kali, pastikan hasil byte-identik | 4j | 🚧 | done |
+| 2.4 | Isi `manifest.json` dari output script; commit asset + file sumber mentah; **bekukan** (catat di README bahwa diff manifest wajib review manual) | 1j | 🚧 | done |
 | 2.5 | Buat entity/DAO `QuranDatabase` (Surah, Ayah, Translation, FTS), `QuranAssetReader`, `QuranImporter` (satu transaksi), `QuranIntegrityVerifier` | 5j | 🚧 | todo |
 | 2.6 | `QuranAssetIntegrityTest` + `QuranIntegrityVerifierTest` + test import di Room in-memory (lihat `ARCHITECTURE.md` 9.5) | 3j | 🚧 | todo |
 | 2.7 | Unduh font **Amiri Quran** (OFL), simpan lisensi; implementasi `ArabicText` (RTL, tanpa `letterSpacing`/`maxLines`, line height longgar) | 2j | 🚧 | todo |
