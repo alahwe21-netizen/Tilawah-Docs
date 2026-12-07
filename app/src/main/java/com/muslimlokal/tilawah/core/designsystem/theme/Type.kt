@@ -2,8 +2,10 @@ package com.muslimlokal.tilawah.core.designsystem.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
+import com.muslimlokal.tilawah.R
 
 /**
  * Tipografi dasar. Font Amiri Quran ditambahkan pada Minggu 2 (ROADMAP 2.7);
@@ -55,8 +57,7 @@ val TilawahTypography =
  */
 val QuranArabicTextStyle =
     TextStyle(
-        fontFamily = FontFamily.Serif,
+        fontFamily = FontFamily(Font(R.font.amiri_quran)),
         fontSize = 28.sp,
         lineHeight = 48.sp,
-        letterSpacing = 0.sp,
     )

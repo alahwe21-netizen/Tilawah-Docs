@@ -60,12 +60,12 @@
 | 2.2 | Verifikasi sumber: unduh dua kali (dua sesi), bandingkan hash; cocokkan jumlah surah (114) dan ayat (6.236) dan jumlah ayat per surah dengan metadata resmi Tanzil | 2j | 🚧 | done |
 | 2.3 | Tulis `tools/quran-converter/convert_tanzil.py` (tanpa normalisasi Unicode; bismillah terpisah; output deterministik; cetak SHA-256 per file + `contentHash`). Jalankan dua kali, pastikan hasil byte-identik | 4j | 🚧 | done |
 | 2.4 | Isi `manifest.json` dari output script; commit asset + file sumber mentah; **bekukan** (catat di README bahwa diff manifest wajib review manual) | 1j | 🚧 | done |
-| 2.5 | Buat entity/DAO `QuranDatabase` (Surah, Ayah, Translation, FTS), `QuranAssetReader`, `QuranImporter` (satu transaksi), `QuranIntegrityVerifier` | 5j | 🚧 | todo |
-| 2.6 | `QuranAssetIntegrityTest` + `QuranIntegrityVerifierTest` + test import di Room in-memory (lihat `ARCHITECTURE.md` 9.5) | 3j | 🚧 | todo |
-| 2.7 | Unduh font **Amiri Quran** (OFL), simpan lisensi; implementasi `ArabicText` (RTL, tanpa `letterSpacing`/`maxLines`, line height longgar) | 2j | 🚧 | todo |
-| 2.8 | **Layar uji sementara** (debug only): render Al-Fatihah, Ayat Kursi (Al-Baqarah 255), Al-Ikhlas, Al-Falaq, An-Nas, ayat terpanjang (Al-Baqarah 282); uji font scale 1.0/1.5/2.0, light/dark/sepia, layar kecil dan tablet | 3j | 🚧 | todo |
-| 2.9 | **Verifikasi visual manual** terhadap mushaf cetak/sumber kedua: sampel minimal 10 surah pendek + 5 ayat panjang + semua ayat sajdah yang Anda pilih. Cek: harakat tidak terpotong/bergeser, tanda waqf, sambungan huruf, urutan RTL, angka ayat. Catat hasil di `docs/verification-log.md` | 3j | 🚧 | todo |
-| 2.10 | `StartupUseCase` + splash "Menyiapkan mushaf…" + `DataIntegrityErrorScreen` (alur ARCHITECTURE 9.3) | 3j | 🚧 | todo |
+| 2.5 | Buat entity/DAO `QuranDatabase` (Surah, Ayah, Translation, FTS), `QuranAssetReader`, `QuranImporter` (satu transaksi), `QuranIntegrityVerifier` | 5j | 🚧 | done |
+| 2.6 | `QuranAssetIntegrityTest` + `QuranIntegrityVerifierTest` + test import di Room in-memory (lihat `ARCHITECTURE.md` 9.5) | 3j | 🚧 | wip |
+| 2.7 | Unduh font **Amiri Quran** (OFL), simpan lisensi; implementasi `ArabicText` (RTL, tanpa `letterSpacing`/`maxLines`, line height longgar) | 2j | 🚧 | done |
+| 2.8 | **Layar uji sementara** (debug only): render Al-Fatihah, Ayat Kursi (Al-Baqarah 255), Al-Ikhlas, Al-Falaq, An-Nas, ayat terpanjang (Al-Baqarah 282); uji font scale 1.0/1.5/2.0, light/dark/sepia, layar kecil dan tablet | 3j | 🚧 | done |
+| 2.9 | **Verifikasi visual manual** terhadap mushaf cetak/sumber kedua: sampel minimal 10 surah pendek + 5 ayat panjang + semua ayat sajdah yang Anda pilih. Cek: harakat tidak terpotong/bergeser, tanda waqf, sambungan huruf, urutan RTL, angka ayat. Catat hasil di `docs/verification-log.md` | 3j | 🚧 | wip |
+| 2.10 | `StartupUseCase` + splash "Menyiapkan mushaf…" + `DataIntegrityErrorScreen` (alur ARCHITECTURE 9.3) | 3j | 🚧 | done |
 
 **Checklist keluar Minggu 2 (semua wajib)**
 - [ ] 114 surah, 6.236 ayat di Room; jumlah ayat per surah cocok metadata Tanzil
