@@ -22,7 +22,7 @@ Aturan keras untuk asisten kode diringkas di [CLAUDE.md](CLAUDE.md).
 ## Persyaratan
 
 - JDK 21
-- Android SDK Platform 37.0 + Build Tools 37.0.0 (`ANDROID_HOME` menunjuk ke SDK)
+- Android SDK Platform 37.2 + Build Tools 37.0.0 (`ANDROID_HOME` menunjuk ke SDK)
 - Gradle dibungkus wrapper (tidak perlu instal Gradle manual)
 
 ## Cara build
