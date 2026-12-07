@@ -33,15 +33,15 @@
 
 | ID | Task | Est. | Blocker | Status |
 |----|------|:----:|:-------:|:------:|
-| 1.1 | Buat proyek Android (Kotlin 2.x, Compose BOM terbaru, minSdk 24, targetSdk terbaru), package `com.muslimlokal.tilawah`, aktifkan core library desugaring (`java.time`) | 2j | | todo |
-| 1.2 | Version catalog `libs.versions.toml` + dependensi: Hilt, Room, DataStore, Navigation Compose (type-safe), WorkManager, Media3 (deklarasi saja), Firebase BoM, Play Billing, Timber, Turbine, MockK, Konsist, kotlinx-collections-immutable | 2j | | todo |
-| 1.3 | Buat paket sesuai `ARCHITECTURE.md` bagian 3 (folder kosong + `.gitkeep`), `TilawahApp` (`@HiltAndroidApp`), `MainActivity` | 2j | | todo |
-| 1.4 | Implementasi `core/common`: `AppResult`, `AppError`, `ErrorMapper`, `runCatchingApp`, `DispatcherProvider`, `Clock` + unit test untuk `runCatchingApp` (termasuk `CancellationException` tidak ditelan) | 3j | 🚧 | todo |
-| 1.5 | Design system dasar: `TilawahTheme` (light/dark/sepia), `Spacing`, `Type.kt`, token warna (tenang: hijau lembut/krem), `@TilawahPreviews`, `UiText` | 4j | | todo |
-| 1.6 | `TilawahNavHost` dengan rute type-safe kosong: Home, SurahList, Reader(surah), Search, Bookmarks, Settings, About | 2j | | todo |
-| 1.7 | Detekt + ktlint + Android Lint (`HardcodedText` = error) + `ArchitectureTest` (Konsist) sesuai `ARCHITECTURE.md` bagian 5 | 3j | 🚧 | todo |
-| 1.8 | CI GitHub Actions: build debug, lint, detekt, unit test pada tiap PR | 2j | | todo |
-| 1.9 | Setup Firebase project (Auth, Firestore, FCM, Crashlytics, App Check), `google-services.json` **di-.gitignore**; buat `.gitignore` & `README.md` repo | 2j | | todo |
+| 1.1 | Buat proyek Android (Kotlin 2.x, Compose BOM terbaru, minSdk 24, targetSdk terbaru), package `com.muslimlokal.tilawah`, aktifkan core library desugaring (`java.time`) | 2j | | done |
+| 1.2 | Version catalog `libs.versions.toml` + dependensi: Hilt, Room, DataStore, Navigation Compose (type-safe), WorkManager, Media3 (deklarasi saja), Firebase BoM, Play Billing, Timber, Turbine, MockK, Konsist, kotlinx-collections-immutable | 2j | | done |
+| 1.3 | Buat paket sesuai `ARCHITECTURE.md` bagian 3 (folder kosong + `.gitkeep`), `TilawahApp` (`@HiltAndroidApp`), `MainActivity` | 2j | | done |
+| 1.4 | Implementasi `core/common`: `AppResult`, `AppError`, `ErrorMapper`, `runCatchingApp`, `DispatcherProvider`, `Clock` + unit test untuk `runCatchingApp` (termasuk `CancellationException` tidak ditelan) | 3j | 🚧 | done |
+| 1.5 | Design system dasar: `TilawahTheme` (light/dark/sepia), `Spacing`, `Type.kt`, token warna (tenang: hijau lembut/krem), `@TilawahPreviews`, `UiText` | 4j | | done |
+| 1.6 | `TilawahNavHost` dengan rute type-safe kosong: Home, SurahList, Reader(surah), Search, Bookmarks, Settings, About | 2j | | done |
+| 1.7 | Detekt + ktlint + Android Lint (`HardcodedText` = error) + `ArchitectureTest` (Konsist) sesuai `ARCHITECTURE.md` bagian 5 | 3j | 🚧 | done |
+| 1.8 | CI GitHub Actions: build debug, lint, detekt, unit test pada tiap PR | 2j | | done |
+| 1.9 | Setup Firebase project (Auth, Firestore, FCM, Crashlytics, App Check), `google-services.json` **di-.gitignore**; buat `.gitignore` & `README.md` repo | 2j | | done |
 
 **Checklist keluar Minggu 1**
 - [ ] `./gradlew assembleDebug test lint detekt` hijau di lokal dan CI
@@ -95,7 +95,7 @@
 **Checklist keluar Minggu 3**
 - [ ] Al-Baqarah (286 ayat) scroll mulus di perangkat menengah
 - [ ] Posisi terakhir dibaca tersimpan dan dipulihkan
-- [ ] Pencarian "الرحمن" dan "sabar" mengembalikan hasil wajar
+- [ ] Pencarian kata Arab "rahman" (ditulis dengan keyboard Arab oleh Anda saat uji manual) dan kata Indonesia "sabar" mengembalikan hasil wajar
 - [ ] Semua fitur jalan di mode pesawat
 - [ ] Setiap ViewModel baru punya test (sukses/gagal/event)
 

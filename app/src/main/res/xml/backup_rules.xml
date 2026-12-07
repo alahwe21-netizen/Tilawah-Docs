@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Data Quran dibangun ulang dari asset; data user (Room) di-backup pada Minggu 3-4. -->
+    <exclude domain="database" path="quran.db" />
+</full-backup-content>

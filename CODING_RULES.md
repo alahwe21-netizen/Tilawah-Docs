@@ -488,7 +488,7 @@ fun AyahEntity.toDomain(translation: TranslationEntity?): Ayah = Ayah(
 @Composable
 fun AyatKursiCard() {
     Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFF1F8E9))) {
-        Text("اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ")   // ayat hardcode, dan terpotong
+        Text("<teks ayat Arab diketik langsung di sini>")   // ayat hardcode (dilarang)
         Text("Kamu sudah 3 hari tidak membaca. Jangan malas!")        // menghakimi + hardcode
     }
 }
