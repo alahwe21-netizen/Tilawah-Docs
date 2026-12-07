@@ -32,11 +32,13 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # Runner ubuntu-latest sudah membawa Android SDK + sdkmanager.
+      # Action android-actions/setup-android@v3 tidak dipakai karena masih
+      # mencoba memasang paket "tools" yang sudah dihapus dari repositori SDK.
       - name: Install Android platform
-        run: sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-37.2" "build-tools;37.0.0"
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
