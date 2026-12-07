@@ -14,6 +14,7 @@ Tilawah adalah Quran tracker + AI tadabbur untuk muslim Indonesia. Fokusnya sede
 | [CODING_RULES.md](CODING_RULES.md) | Aturan kode, larangan, aturan konten agama |
 | [ROADMAP.md](ROADMAP.md) | Rencana 8 minggu |
 | [PROMPTS.md](PROMPTS.md) | Template prompt kerja |
+| [docs/firebase-setup.md](docs/firebase-setup.md) | Setup Firebase, fingerprint debug, secret CI, dan APK debug |
 
 Urutan prioritas jika terjadi konflik: **CODING_RULES.md > ARCHITECTURE.md > ROADMAP.md**.
 
@@ -75,6 +76,8 @@ File berikut **tidak boleh** di-commit dan sudah masuk `.gitignore`:
 
 `google-services.json`, `*.jks`, `*.keystore`, `.env`, `local.properties`, `functions/.env*`, `serviceAccount*.json`.
 
+Satu-satunya pengecualian adalah `app/debug.keystore`, yaitu kunci debug tetap untuk APK debug repository ini.
+
 
 ## Setup Firebase (manual — belum diotomasi)
 
@@ -90,5 +93,6 @@ Langkah manual yang perlu dilakukan pemilik proyek:
    - **Crashlytics** — non-fatal tanpa data pribadi.
    - **App Check** — provider Play Integrity untuk melindungi Cloud Functions.
 3. Unduh `google-services.json` dan letakkan di `app/google-services.json`. File ini **tidak** di-commit (sudah ada di `.gitignore`).
-4. Saat dependensi Firebase mulai dipakai (Minggu 5), tambahkan plugin `com.google.gms.google-services` di `app/build.gradle.kts`. Jangan tambahkan plugin sebelum file JSON tersedia, karena build akan gagal.
-5. Verifikasi: `git status` tidak boleh menampilkan `google-services.json`, dan `git ls-files | grep -Ei "google-services|\.jks|\.keystore|\.env"` harus kosong.
+4. Plugin `com.google.gms.google-services` dan `com.google.firebase.crashlytics` hanya diterapkan jika `app/google-services.json` tersedia; tanpa file itu build tetap dapat berjalan.
+5. Untuk CI dan fingerprint debug, ikuti [docs/firebase-setup.md](docs/firebase-setup.md).
+6. Verifikasi: `git status` tidak boleh menampilkan `google-services.json`, dan `git ls-files | grep -Ei "google-services|\.jks|\.keystore|\.env"` hanya boleh menampilkan `app/debug.keystore`.
