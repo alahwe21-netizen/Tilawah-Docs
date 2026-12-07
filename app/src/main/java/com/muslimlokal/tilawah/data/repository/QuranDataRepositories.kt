@@ -50,7 +50,10 @@ class QuranStartupRepositoryImpl
 
         override suspend fun markImported(version: Int): AppResult<Unit> =
             withContext(dispatchers.io) {
-                runCatchingApp { dataStore.edit { it[QURAN_IMPORTED_VERSION] = version } }
+                runCatchingApp {
+                    dataStore.edit { it[QURAN_IMPORTED_VERSION] = version }
+                    Unit
+                }
             }
 
         private companion object {

@@ -5,6 +5,10 @@ import com.muslimlokal.tilawah.core.common.AppResult
 import com.muslimlokal.tilawah.core.common.DispatcherProvider
 import com.muslimlokal.tilawah.core.common.runCatchingApp
 import com.muslimlokal.tilawah.data.local.quran.asset.QuranAssetReader
+import com.muslimlokal.tilawah.data.local.quran.entity.AyahEntity
+import com.muslimlokal.tilawah.data.local.quran.entity.AyahFtsEntity
+import com.muslimlokal.tilawah.data.local.quran.entity.SurahEntity
+import com.muslimlokal.tilawah.data.local.quran.entity.TranslationEntity
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
