@@ -86,7 +86,12 @@ class QuranAssetIntegrityTest {
         val surahs = decodeSurahs()
         assertEquals(OFFICIAL_SURAH_AYAH_COUNTS, surahs.map { it.ayahCount })
 
-        val uthmaniCounts = decodeAyahs("quran-uthmani.json").groupBy { it.s }.toSortedMap().values.map { it.size }
+        val uthmaniCounts =
+            decodeAyahs("quran-uthmani.json")
+                .groupBy { it.s }
+                .toSortedMap()
+                .values
+                .map { it.size }
         assertEquals(OFFICIAL_SURAH_AYAH_COUNTS, uthmaniCounts)
     }
 
@@ -137,7 +142,10 @@ class QuranAssetIntegrityTest {
     private fun sha256Hex(bytes: ByteArray): String =
         MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it) }
 
-    private fun assertOnlyArabicAndSpace(label: String, text: String) {
+    private fun assertOnlyArabicAndSpace(
+        label: String,
+        text: String,
+    ) {
         text.forEach { ch ->
             val code = ch.code
             val allowed = code == 0x0020 || code in 0x0600..0x06FF
@@ -146,19 +154,20 @@ class QuranAssetIntegrityTest {
     }
 
     private companion object {
-        val OFFICIAL_SURAH_AYAH_COUNTS = listOf(
-            7, 286, 200, 176, 120, 165, 206, 75, 129, 109,
-            123, 111, 43, 52, 99, 128, 111, 110, 98, 135,
-            112, 78, 118, 64, 77, 227, 93, 88, 69, 60,
-            34, 30, 73, 54, 45, 83, 182, 88, 75, 85,
-            54, 53, 89, 59, 37, 35, 38, 29, 18, 45,
-            60, 49, 62, 55, 78, 96, 29, 22, 24, 13,
-            14, 11, 11, 18, 12, 12, 30, 52, 52, 44,
-            28, 28, 20, 56, 40, 31, 50, 40, 46, 42,
-            29, 19, 36, 25, 22, 17, 19, 26, 30, 20,
-            15, 21, 11, 8, 8, 19, 5, 8, 8, 11,
-            11, 8, 3, 9, 5, 4, 7, 3, 6, 3,
-            5, 4, 5, 6,
-        )
+        private const val OFFICIAL_COUNTS_CSV =
+            "7,286,200,176,120,165,206,75,129,109," +
+                "123,111,43,52,99,128,111,110,98,135," +
+                "112,78,118,64,77,227,93,88,69,60," +
+                "34,30,73,54,45,83,182,88,75,85," +
+                "54,53,89,59,37,35,38,29,18,45," +
+                "60,49,62,55,78,96,29,22,24,13," +
+                "14,11,11,18,12,12,30,52,52,44," +
+                "28,28,20,56,40,31,50,40,46,42," +
+                "29,19,36,25,22,17,19,26,30,20," +
+                "15,21,11,8,8,19,5,8,8,11," +
+                "11,8,3,9,5,4,7,3,6,3," +
+                "5,4,5,6"
+
+        val OFFICIAL_SURAH_AYAH_COUNTS = OFFICIAL_COUNTS_CSV.split(",").map(String::toInt)
     }
 }
