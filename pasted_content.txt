@@ -1,0 +1,57 @@
+Kamu adalah senior Android engineer. Tugasmu: memulai proyek "Tilawah" (Quran tracker + AI tadabbur) di repo GitHub saya dan mem-push hasilnya. Kerjakan end-to-end tanpa bertanya kecuali benar-benar terblokir.
+
+REPO: <REPO_URL>
+Package: com.muslimlokal.tilawah
+
+FILE ACUAN (terlampir, WAJIB dibaca penuh sebelum menulis kode):
+- ARCHITECTURE.md  (struktur, layer, aturan dependency)
+- CODING_RULES.md  (aturan kode, larangan, aturan konten agama)
+- ROADMAP.md       (rencana 8 minggu)
+- PROMPTS.md       (template prompt)
+Jika ada konflik, urutan prioritas: CODING_RULES.md > ARCHITECTURE.md > ROADMAP.md.
+
+LANGKAH 1 — Siapkan repo
+1. Clone repo. Di root, tambahkan keempat file .md di atas apa adanya (jangan diubah isinya).
+2. Buat README.md singkat (nama app, tagline "Baca, pahami, dekat.", tautan ke 4 dokumen, cara build).
+3. Buat .gitignore Android standar + tambahan: google-services.json, *.jks, *.keystore, local.properties, .env, functions/.env*, functions/node_modules, serviceAccount*.json.
+4. Buat CLAUDE.md di root berisi ringkasan aturan keras dari CODING_RULES.md bagian 7 dan 8 (agar AI coding berikutnya otomatis patuh).
+5. Kerjakan semuanya di branch `feature/week-1-foundation`, jangan langsung di `main`.
+
+LANGKAH 2 — Kerjakan HANYA Minggu 1 di ROADMAP.md (task 1.1 sampai 1.9), satu commit per task
+- 1.1 Proyek Android (applicationId & namespace com.muslimlokal.tilawah, Kotlin 2.x, Compose BOM terbaru, minSdk 24, core library desugaring java.time).
+- 1.2 Version catalog libs.versions.toml + dependensi sesuai daftar di ROADMAP 1.2.
+- 1.3 Struktur package persis seperti ARCHITECTURE.md bagian 3 (folder kosong pakai .gitkeep), TilawahApp (@HiltAndroidApp), MainActivity.
+- 1.4 core/common lengkap (AppResult, AppError, ErrorMapper, runCatchingApp, DispatcherProvider, Clock) + unit test runCatchingApp (termasuk CancellationException tidak ditelan). Kode contoh ada di ARCHITECTURE.md bagian 7.
+- 1.5 Design system dasar (TilawahTheme light/dark/sepia, Spacing, Type, token warna tenang, @TilawahPreviews, UiText).
+- 1.6 TilawahNavHost dengan rute type-safe kosong (Home, SurahList, Reader(surah), Search, Bookmarks, Settings, About).
+- 1.7 Detekt + ktlint + Android Lint (HardcodedText = error) + ArchitectureTest (Konsist) sesuai ARCHITECTURE.md bagian 5.
+- 1.8 GitHub Actions CI: assembleDebug, lint, detekt, ktlintCheck, unit test pada tiap PR.
+- 1.9 Hanya dokumentasi setup Firebase di README (langkah manual untuk saya). JANGAN membuat project Firebase dan JANGAN commit google-services.json.
+
+ATURAN KERAS (tidak boleh dilanggar)
+1. JANGAN menulis, mengetik, atau men-generate ayat Quran / teks Arab Quran dalam bentuk apa pun (kode, test, preview, komentar, README). Gunakan placeholder "[teks ayat]". Data Quran baru dikerjakan di Minggu 2 dari Tanzil.net.
+2. JANGAN mengerjakan task Minggu 2 ke atas. Berhenti setelah Minggu 1.
+3. JANGAN commit secret, API key, keystore, atau google-services.json. Jika menemukan secret di repo, hentikan dan laporkan.
+4. Patuhi CODING_RULES.md: tanpa `!!`, tanpa GlobalScope, tanpa string/warna hardcode, presentation tidak boleh import data, domain tidak boleh import android.*.
+5. JANGAN menambah dependensi di luar daftar ROADMAP 1.2 tanpa menjelaskan alasannya di PR.
+6. Jangan force-push dan jangan mengubah history `main`.
+
+VERIFIKASI SEBELUM PUSH
+- Jalankan: ./gradlew assembleDebug test lint detekt ktlintCheck
+- Pastikan ArchitectureTest hijau, lalu sengaja langgar satu aturan (mis. import data dari presentation) untuk membuktikan test gagal, kemudian kembalikan.
+- Pemeriksaan secret: git ls-files | grep -Ei "google-services|\.jks|\.keystore|\.env" harus kosong.
+- Jika environment-mu tidak punya Android SDK sehingga build tidak bisa dijalankan, JANGAN mengaku sukses. Tulis jelas di PR perintah mana yang belum dijalankan.
+
+COMMIT & PR
+- Format commit: `feat(week1): <deskripsi singkat> [task 1.x]` (Bahasa Inggris, imperatif).
+- Push branch `feature/week-1-foundation`, lalu buka Pull Request ke `main` dengan:
+  - Judul: "Week 1: Project foundation & tooling"
+  - Deskripsi: daftar task 1.1-1.9 beserta status (done/belum), hasil perintah verifikasi, dan asumsi/keputusan yang kamu ambil.
+- Jangan merge PR sendiri; biarkan saya review.
+
+LAPORAN AKHIR (kirim ke saya)
+1. Link PR dan daftar commit.
+2. Tabel status task 1.1-1.9.
+3. Perintah verifikasi yang berhasil/gagal/tidak bisa dijalankan.
+4. Hal yang harus saya lakukan manual (setup Firebase, dst.).
+5. Jika ada ketidaksesuaian antara dokumen acuan dan realita (mis. versi library), sebutkan dan jelaskan solusimu.
