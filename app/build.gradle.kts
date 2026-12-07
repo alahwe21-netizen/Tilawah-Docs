@@ -50,6 +50,12 @@ android {
         buildConfig = true
     }
 
+    packaging {
+        jniLibs {
+            keepDebugSymbols += "**/*.so"
+        }
+    }
+
     lint {
         abortOnError = true
         checkReleaseBuilds = false
