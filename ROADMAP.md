@@ -95,7 +95,7 @@
 **Checklist keluar Minggu 3**
 - [ ] Al-Baqarah (286 ayat) scroll mulus di perangkat menengah
 - [ ] Posisi terakhir dibaca tersimpan dan dipulihkan
-- [ ] Pencarian "الرحمن" dan "sabar" mengembalikan hasil wajar
+- [ ] Pencarian kata Arab "rahman" (ditulis dengan keyboard Arab oleh Anda saat uji manual) dan kata Indonesia "sabar" mengembalikan hasil wajar
 - [ ] Semua fitur jalan di mode pesawat
 - [ ] Setiap ViewModel baru punya test (sukses/gagal/event)
 
