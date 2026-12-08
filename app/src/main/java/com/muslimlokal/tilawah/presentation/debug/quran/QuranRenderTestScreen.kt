@@ -25,6 +25,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -209,6 +210,9 @@ private fun WaqafTextViewSample(
     label: String,
     text: String,
 ) {
+    val density = LocalDensity.current
+    val fontSizePx = with(density) { WAQAF_ALT_STYLE.fontSize.toPx() }
+    val lineHeightPx = with(density) { WAQAF_ALT_STYLE.lineHeight.toPx() }
     Text(text = label, style = MaterialTheme.typography.labelLarge)
     AndroidView(
         modifier = Modifier.fillMaxWidth(),
@@ -220,10 +224,10 @@ private fun WaqafTextViewSample(
                 setTypeface(typeface, Typeface.NORMAL)
                 layoutDirection = View.LAYOUT_DIRECTION_RTL
                 textDirection = View.TEXT_DIRECTION_RTL
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, WAQAF_ALT_STYLE.fontSize.value)
+                setTextSize(TypedValue.COMPLEX_UNIT_PX, fontSizePx)
                 TextViewCompat.setLineHeight(
                     this,
-                    (WAQAF_ALT_STYLE.lineHeight.value * resources.displayMetrics.scaledDensity).toInt(),
+                    lineHeightPx.toInt(),
                 )
             }
         },
