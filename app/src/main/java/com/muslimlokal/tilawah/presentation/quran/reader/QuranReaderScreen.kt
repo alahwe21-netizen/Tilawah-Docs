@@ -3,7 +3,6 @@ package com.muslimlokal.tilawah.presentation.quran.reader
 import android.content.Context
 import android.graphics.Paint
 import android.graphics.Typeface
-import java.security.MessageDigest
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,11 +19,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import com.muslimlokal.tilawah.BuildConfig
 import com.muslimlokal.tilawah.R
 import com.muslimlokal.tilawah.core.designsystem.component.PlaceholderScreen
 import com.muslimlokal.tilawah.core.designsystem.theme.QuranArabicTextStyle
 import com.muslimlokal.tilawah.core.designsystem.theme.Spacing
+import java.security.MessageDigest
 
 @Composable
 fun QuranReaderScreen(
@@ -65,71 +66,86 @@ private fun ArabicFontDiagnosticsPanel(modifier: Modifier = Modifier) {
             text = stringResource(R.string.reader_font_diagnostics_title),
             style = MaterialTheme.typography.titleMedium,
         )
-        DiagnosticRow(
-            label = stringResource(R.string.reader_font_diagnostics_resource),
-            value = diagnostics.resourceName,
-        )
-        DiagnosticRow(
-            label = stringResource(R.string.reader_font_diagnostics_size),
-            value = diagnostics.fileSizeBytes?.toString()
-                ?: stringResource(R.string.reader_font_diagnostics_unavailable),
-        )
-        DiagnosticRow(
-            label = stringResource(R.string.reader_font_diagnostics_sha256),
-            value = diagnostics.sha256
-                ?: stringResource(R.string.reader_font_diagnostics_unavailable),
-        )
+        FontFileDiagnostics(diagnostics = diagnostics)
         HorizontalDivider()
-        Text(
-            text = stringResource(R.string.reader_font_diagnostics_glyphs),
-            style = MaterialTheme.typography.titleSmall,
-        )
-        diagnostics.glyphs.forEach { glyph ->
-            DiagnosticRow(
-                label = glyph.codePoint,
-                value = if (glyph.hasGlyph) {
-                    stringResource(R.string.reader_font_diagnostics_yes)
-                } else {
-                    stringResource(R.string.reader_font_diagnostics_no)
-                },
-            )
-        }
+        GlyphDiagnostics(glyphs = diagnostics.glyphs)
         HorizontalDivider()
-        Text(
-            text = stringResource(R.string.reader_font_diagnostics_active_values),
-            style = MaterialTheme.typography.titleSmall,
-        )
+        TypographyDiagnostics(style = style)
+    }
+}
+
+@Composable
+private fun FontFileDiagnostics(diagnostics: ArabicFontDiagnostics) {
+    DiagnosticRow(
+        label = stringResource(R.string.reader_font_diagnostics_resource),
+        value = diagnostics.resourceName,
+    )
+    DiagnosticRow(
+        label = stringResource(R.string.reader_font_diagnostics_size),
+        value = diagnostics.fileSizeBytes?.toString()
+            ?: stringResource(R.string.reader_font_diagnostics_unavailable),
+    )
+    DiagnosticRow(
+        label = stringResource(R.string.reader_font_diagnostics_sha256),
+        value = diagnostics.sha256
+            ?: stringResource(R.string.reader_font_diagnostics_unavailable),
+    )
+}
+
+@Composable
+private fun GlyphDiagnostics(glyphs: List<GlyphDiagnostic>) {
+    Text(
+        text = stringResource(R.string.reader_font_diagnostics_glyphs),
+        style = MaterialTheme.typography.titleSmall,
+    )
+    glyphs.forEach { glyph ->
         DiagnosticRow(
-            label = stringResource(R.string.reader_font_diagnostics_font_synthesis),
-            value = style.fontSynthesis?.toString()
-                ?: stringResource(R.string.reader_font_diagnostics_default),
-        )
-        DiagnosticRow(
-            label = stringResource(R.string.reader_font_diagnostics_font_weight),
-            value = style.fontWeight?.weight?.toString()
-                ?: stringResource(R.string.reader_font_diagnostics_default),
-        )
-        DiagnosticRow(
-            label = stringResource(R.string.reader_font_diagnostics_letter_spacing),
-            value = style.letterSpacing.toString(),
-        )
-        DiagnosticRow(
-            label = stringResource(R.string.reader_font_diagnostics_line_height),
-            value = style.lineHeight.toString(),
-        )
-        DiagnosticRow(
-            label = stringResource(R.string.reader_font_diagnostics_include_font_padding),
-            value = stringResource(R.string.reader_font_diagnostics_include_font_padding_unavailable),
-        )
-        DiagnosticRow(
-            label = stringResource(R.string.reader_font_diagnostics_text_direction),
-            value = style.textDirection.toString(),
-        )
-        DiagnosticRow(
-            label = stringResource(R.string.reader_font_diagnostics_text_align),
-            value = style.textAlign.toString(),
+            label = glyph.codePoint,
+            value = if (glyph.hasGlyph) {
+                stringResource(R.string.reader_font_diagnostics_yes)
+            } else {
+                stringResource(R.string.reader_font_diagnostics_no)
+            },
         )
     }
+}
+
+@Composable
+private fun TypographyDiagnostics(style: TextStyle) {
+    Text(
+        text = stringResource(R.string.reader_font_diagnostics_active_values),
+        style = MaterialTheme.typography.titleSmall,
+    )
+    DiagnosticRow(
+        label = stringResource(R.string.reader_font_diagnostics_font_synthesis),
+        value = style.fontSynthesis?.toString()
+            ?: stringResource(R.string.reader_font_diagnostics_default),
+    )
+    DiagnosticRow(
+        label = stringResource(R.string.reader_font_diagnostics_font_weight),
+        value = style.fontWeight?.weight?.toString()
+            ?: stringResource(R.string.reader_font_diagnostics_default),
+    )
+    DiagnosticRow(
+        label = stringResource(R.string.reader_font_diagnostics_letter_spacing),
+        value = style.letterSpacing.toString(),
+    )
+    DiagnosticRow(
+        label = stringResource(R.string.reader_font_diagnostics_line_height),
+        value = style.lineHeight.toString(),
+    )
+    DiagnosticRow(
+        label = stringResource(R.string.reader_font_diagnostics_include_font_padding),
+        value = stringResource(R.string.reader_font_diagnostics_include_font_padding_unavailable),
+    )
+    DiagnosticRow(
+        label = stringResource(R.string.reader_font_diagnostics_text_direction),
+        value = style.textDirection.toString(),
+    )
+    DiagnosticRow(
+        label = stringResource(R.string.reader_font_diagnostics_text_align),
+        value = style.textAlign.toString(),
+    )
 }
 
 @Composable
