@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
@@ -23,6 +24,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.muslimlokal.tilawah.BuildConfig
 import com.muslimlokal.tilawah.R
 import com.muslimlokal.tilawah.core.common.AppResult
 import com.muslimlokal.tilawah.core.designsystem.component.ArabicText
@@ -31,6 +33,7 @@ import com.muslimlokal.tilawah.core.designsystem.theme.TilawahTheme
 import com.muslimlokal.tilawah.core.designsystem.theme.TilawahThemeMode
 import com.muslimlokal.tilawah.domain.model.quran.DebugAyah
 import com.muslimlokal.tilawah.domain.repository.QuranDebugRepository
+import com.muslimlokal.tilawah.presentation.quran.reader.ArabicFontDiagnosticsPanel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -95,6 +98,9 @@ fun QuranRenderTestScreen(
                     Text(stringResource(R.string.quran_debug_reference, item.surah, item.ayah), style = MaterialTheme.typography.labelLarge)
                     ArabicText(text = item.textArabic, fontScale = scale)
                 }
+            }
+            if (BuildConfig.DEBUG) {
+                ArabicFontDiagnosticsPanel(modifier = Modifier.fillMaxWidth())
             }
         }
     }
