@@ -149,7 +149,10 @@ private fun TypographyDiagnostics(style: TextStyle) {
 }
 
 @Composable
-private fun DiagnosticRow(label: String, value: String) {
+private fun DiagnosticRow(
+    label: String,
+    value: String,
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -185,7 +188,10 @@ private fun loadArabicFontDiagnostics(
     }
 
     val fontBytes = context.resources.openRawResource(fontId).use { it.readBytes() }
-    val typeface = androidx.core.content.res.ResourcesCompat.getFont(context, fontId) ?: Typeface.DEFAULT
+    val typeface =
+        androidx.core.content.res.ResourcesCompat
+            .getFont(context, fontId)
+            ?: Typeface.DEFAULT
     val paint = Paint().apply { this.typeface = typeface }
     return ArabicFontDiagnostics(
         resourceName = context.resources.getResourceName(fontId),
