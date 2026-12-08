@@ -94,13 +94,15 @@ fun QuranRenderTestScreen(
                 }
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(Spacing.lg)) {
+                if (BuildConfig.DEBUG) {
+                    item {
+                        ArabicFontDiagnosticsPanel(modifier = Modifier.fillMaxWidth())
+                    }
+                }
                 items(ayahs, key = { "${it.surah}:${it.ayah}" }) { item ->
                     Text(stringResource(R.string.quran_debug_reference, item.surah, item.ayah), style = MaterialTheme.typography.labelLarge)
                     ArabicText(text = item.textArabic, fontScale = scale)
                 }
-            }
-            if (BuildConfig.DEBUG) {
-                ArabicFontDiagnosticsPanel(modifier = Modifier.fillMaxWidth())
             }
         }
     }
