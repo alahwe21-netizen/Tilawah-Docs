@@ -31,8 +31,7 @@ class ArabicFontCoverageTest {
                         addAll(codePoints(row.t))
                         row.b?.let { addAll(codePoints(it)) }
                     }
-                }
-                .toSet()
+                }.toSet()
         val missing = codePoints.filterNot(coverage::contains).sorted()
         val details =
             missing.joinToString { codePoint ->
@@ -41,8 +40,7 @@ class ArabicFontCoverageTest {
                         .asSequence()
                         .filter { row ->
                             row.t.codePoints().anyMatch { it == codePoint }
-                        }
-                        .take(3)
+                        }.take(3)
                         .map { row -> "${row.s}:${row.a}" }
                         .joinToString()
                 "U+${codePoint.toString(16).uppercase().padStart(4, '0')} (contoh: $examples)"
@@ -136,11 +134,13 @@ class ArabicFontCoverageTest {
                     repeat(4) { append(buffer.get(offset + it).toInt().toChar()) }
                 }
 
-            private fun ByteBuffer.getU16(offset: Int): Int =
-                getShort(offset).toInt() and 0xFFFF
+            private fun ByteBuffer.getU16(offset: Int): Int {
+                return getShort(offset).toInt() and 0xFFFF
+            }
 
-            private fun ByteBuffer.getU32(offset: Int): Long =
-                getInt(offset).toLong() and 0xFFFFFFFFL
+            private fun ByteBuffer.getU32(offset: Int): Long {
+                return getInt(offset).toLong() and 0xFFFFFFFFL
+            }
         }
     }
 }
