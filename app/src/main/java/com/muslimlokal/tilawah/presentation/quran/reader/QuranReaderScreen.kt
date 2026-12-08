@@ -46,7 +46,7 @@ fun QuranReaderScreen(
 }
 
 @Composable
-private fun ArabicFontDiagnosticsPanel(modifier: Modifier = Modifier) {
+internal fun ArabicFontDiagnosticsPanel(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val fontId =
         remember(context) {
