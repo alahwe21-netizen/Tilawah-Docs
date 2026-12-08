@@ -18,17 +18,17 @@ import com.muslimlokal.tilawah.domain.repository.QuranDebugStatusRepository
 import com.muslimlokal.tilawah.domain.repository.QuranIntegrityRepository
 import com.muslimlokal.tilawah.domain.repository.QuranStartupRepository
 import com.muslimlokal.tilawah.domain.usecase.quran.QuranManifestVersionProvider
-import javax.inject.Inject
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
 
 class QuranIntegrityRepositoryImpl
     @Inject
     constructor(
         private val verifier: QuranIntegrityVerifier,
     ) : QuranIntegrityRepository {
-    override suspend fun verify(): AppResult<Unit> = verifier.verify()
-}
+        override suspend fun verify(): AppResult<Unit> = verifier.verify()
+    }
 
 class QuranStartupRepositoryImpl
     @Inject
@@ -38,32 +38,32 @@ class QuranStartupRepositoryImpl
         private val database: QuranDatabase,
         private val dispatchers: DispatcherProvider,
     ) : QuranStartupRepository {
-    override suspend fun importedVersion(): AppResult<Int?> =
-        withContext(dispatchers.io) {
-            runCatchingApp { dataStore.data.first()[QURAN_IMPORTED_VERSION] }
-        }
-
-    override suspend fun isDatabaseEmpty(): AppResult<Boolean> =
-        withContext(dispatchers.io) {
-            runCatchingApp {
-                database.surahDao().count() == 0 || database.ayahDao().count() == 0
+        override suspend fun importedVersion(): AppResult<Int?> =
+            withContext(dispatchers.io) {
+                runCatchingApp { dataStore.data.first()[QURAN_IMPORTED_VERSION] }
             }
-        }
 
-    override suspend fun importQuran(): AppResult<Unit> = importer.importQuran()
-
-    override suspend fun markImported(version: Int): AppResult<Unit> =
-        withContext(dispatchers.io) {
-            runCatchingApp {
-                dataStore.edit { it[QURAN_IMPORTED_VERSION] = version }
-                Unit
+        override suspend fun isDatabaseEmpty(): AppResult<Boolean> =
+            withContext(dispatchers.io) {
+                runCatchingApp {
+                    database.surahDao().count() == 0 || database.ayahDao().count() == 0
+                }
             }
-        }
 
-    private companion object {
-        val QURAN_IMPORTED_VERSION = intPreferencesKey("quranImportedVersion")
+        override suspend fun importQuran(): AppResult<Unit> = importer.importQuran()
+
+        override suspend fun markImported(version: Int): AppResult<Unit> =
+            withContext(dispatchers.io) {
+                runCatchingApp {
+                    dataStore.edit { it[QURAN_IMPORTED_VERSION] = version }
+                    Unit
+                }
+            }
+
+        private companion object {
+            val QURAN_IMPORTED_VERSION = intPreferencesKey("quranImportedVersion")
+        }
     }
-}
 
 class QuranManifestVersionProviderImpl
     @Inject
@@ -71,11 +71,11 @@ class QuranManifestVersionProviderImpl
         private val provider: QuranManifestProvider,
         private val dispatchers: DispatcherProvider,
     ) : QuranManifestVersionProvider {
-    override suspend fun schemaVersion(): AppResult<Int> =
-        withContext(dispatchers.io) {
-            runCatchingApp { provider.get().schemaVersion }
-        }
-}
+        override suspend fun schemaVersion(): AppResult<Int> =
+            withContext(dispatchers.io) {
+                runCatchingApp { provider.get().schemaVersion }
+            }
+    }
 
 class QuranDebugRepositoryImpl
     @Inject
@@ -83,17 +83,18 @@ class QuranDebugRepositoryImpl
         private val database: QuranDatabase,
         private val dispatchers: DispatcherProvider,
     ) : QuranDebugRepository {
-    override suspend fun getAyahs(references: List<Pair<Int, Int>>): AppResult<List<DebugAyah>> =
-        withContext(dispatchers.io) {
-            runCatchingApp {
-                references.map { (surah, ayah) ->
-                    val row = database.ayahDao().find(surah, ayah)
-                        ?: error("ayah tidak ditemukan")
-                    DebugAyah(row.surah, row.ayah, row.textUthmani)
+        override suspend fun getAyahs(references: List<Pair<Int, Int>>): AppResult<List<DebugAyah>> =
+            withContext(dispatchers.io) {
+                runCatchingApp {
+                    references.map { (surah, ayah) ->
+                        val row =
+                            database.ayahDao().find(surah, ayah)
+                                ?: error("ayah tidak ditemukan")
+                        DebugAyah(row.surah, row.ayah, row.textUthmani)
+                    }
                 }
             }
-        }
-}
+    }
 
 class QuranDebugStatusRepositoryImpl
     @Inject
@@ -103,19 +104,19 @@ class QuranDebugStatusRepositoryImpl
         private val manifestProvider: QuranManifestProvider,
         private val dispatchers: DispatcherProvider,
     ) : QuranDebugStatusRepository {
-    override suspend fun getStatus(): AppResult<QuranDebugStatus> =
-        withContext(dispatchers.io) {
-            runCatchingApp {
-                val manifest = manifestProvider.get()
-                val integrity = verifier.verify()
-                QuranDebugStatus(
-                    surahCount = database.surahDao().count(),
-                    ayahCount = database.ayahDao().count(),
-                    expectedSurahCount = manifest.counts.surah,
-                    expectedAyahCount = manifest.counts.ayah,
-                    schemaVersion = manifest.schemaVersion,
-                    isIntegrityPassed = integrity is AppResult.Success,
-                )
+        override suspend fun getStatus(): AppResult<QuranDebugStatus> =
+            withContext(dispatchers.io) {
+                runCatchingApp {
+                    val manifest = manifestProvider.get()
+                    val integrity = verifier.verify()
+                    QuranDebugStatus(
+                        surahCount = database.surahDao().count(),
+                        ayahCount = database.ayahDao().count(),
+                        expectedSurahCount = manifest.counts.surah,
+                        expectedAyahCount = manifest.counts.ayah,
+                        schemaVersion = manifest.schemaVersion,
+                        isIntegrityPassed = integrity is AppResult.Success,
+                    )
+                }
             }
-        }
-}
+    }

@@ -140,7 +140,14 @@ private fun HomeContentPreview() {
     TilawahTheme {
         HomeContent(
             status = QuranDebugStatusUiState.Success(
-                QuranDebugStatus(114, 6236, 114, 6236, 1, true),
+                QuranDebugStatus(
+                    surahCount = 114,
+                    ayahCount = 6236,
+                    expectedSurahCount = 114,
+                    expectedAyahCount = 6236,
+                    schemaVersion = 1,
+                    isIntegrityPassed = true,
+                ),
             ),
             onOpenSurahList = {},
             onOpenSearch = {},
