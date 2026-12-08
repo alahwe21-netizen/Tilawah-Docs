@@ -134,11 +134,9 @@ class ArabicFontCoverageTest {
                     repeat(4) { append(buffer.get(offset + it).toInt().toChar()) }
                 }
 
-            private fun ByteBuffer.getU16(offset: Int): Int =
-                getShort(offset).toInt() and 0xFFFF
+            private fun ByteBuffer.getU16(offset: Int): Int = getShort(offset).toInt() and 0xFFFF
 
-            private fun ByteBuffer.getU32(offset: Int): Long =
-                getInt(offset).toLong() and 0xFFFFFFFFL
+            private fun ByteBuffer.getU32(offset: Int): Long = getInt(offset).toLong() and 0xFFFFFFFFL
         }
     }
 }
