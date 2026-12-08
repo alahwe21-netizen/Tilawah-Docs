@@ -119,8 +119,7 @@ private fun ArabicFontDiagnosticsPanel(modifier: Modifier = Modifier) {
         )
         DiagnosticRow(
             label = stringResource(R.string.reader_font_diagnostics_include_font_padding),
-            value = style.platformStyle?.includeFontPadding?.toString()
-                ?: stringResource(R.string.reader_font_diagnostics_default),
+            value = stringResource(R.string.reader_font_diagnostics_include_font_padding_unavailable),
         )
         DiagnosticRow(
             label = stringResource(R.string.reader_font_diagnostics_text_direction),

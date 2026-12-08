@@ -26,6 +26,7 @@
     <string name="reader_font_diagnostics_letter_spacing">letterSpacing</string>
     <string name="reader_font_diagnostics_line_height">lineHeight</string>
     <string name="reader_font_diagnostics_include_font_padding">includeFontPadding</string>
+    <string name="reader_font_diagnostics_include_font_padding_unavailable">tidak tersedia di API ini</string>
     <string name="reader_font_diagnostics_text_direction">textDirection</string>
     <string name="reader_font_diagnostics_text_align">textAlign</string>
     <string name="reader_font_diagnostics_missing">Tidak ada resource font</string>
