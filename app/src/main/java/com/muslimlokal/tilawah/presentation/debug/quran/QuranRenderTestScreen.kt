@@ -32,8 +32,8 @@ import com.muslimlokal.tilawah.core.designsystem.theme.TilawahTheme
 import com.muslimlokal.tilawah.core.designsystem.theme.TilawahThemeMode
 import com.muslimlokal.tilawah.domain.model.quran.DebugAyah
 import com.muslimlokal.tilawah.domain.repository.QuranDebugRepository
-import com.muslimlokal.tilawah.presentation.quran.removeWaqafPrecedingSpacesForDisplay
 import com.muslimlokal.tilawah.presentation.quran.reader.ArabicFontDiagnosticsPanel
+import com.muslimlokal.tilawah.presentation.quran.removeWaqafPrecedingSpacesForDisplay
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
