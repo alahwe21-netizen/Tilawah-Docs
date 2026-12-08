@@ -32,8 +32,16 @@ class QuranStartupRepositoryImpl @Inject constructor(
     private val database: QuranDatabase,
     private val dispatchers: DispatcherProvider,
 ) : QuranStartupRepository {
-    override suspend fun importedVersion(): AppResult<Int?> = withContext(dispatchers.io) { runCatchingApp { dataStore.data.first()[QURAN_IMPORTED_VERSION] } }
-    override suspend fun isDatabaseEmpty(): AppResult<Boolean> = withContext(dispatchers.io) { runCatchingApp { database.surahDao().count() == 0 || database.ayahDao().count() == 0 } }
+    override suspend fun importedVersion(): AppResult<Int?> =
+        withContext(dispatchers.io) {
+            runCatchingApp { dataStore.data.first()[QURAN_IMPORTED_VERSION] }
+        }
+
+    override suspend fun isDatabaseEmpty(): AppResult<Boolean> =
+        withContext(dispatchers.io) {
+            runCatchingApp { database.surahDao().count() == 0 || database.ayahDao().count() == 0 }
+        }
+
     override suspend fun importQuran(): AppResult<Unit> = importer.importQuran()
     override suspend fun markImported(version: Int): AppResult<Unit> = withContext(dispatchers.io) {
         runCatchingApp { dataStore.edit { it[QURAN_IMPORTED_VERSION] = version }; Unit }

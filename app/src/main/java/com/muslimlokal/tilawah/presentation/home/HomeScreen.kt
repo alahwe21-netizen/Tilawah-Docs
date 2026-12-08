@@ -68,7 +68,11 @@ internal fun HomeContent(
         ) {
             Text(stringResource(R.string.app_tagline), style = MaterialTheme.typography.headlineMedium, textAlign = TextAlign.Start)
             Spacer(modifier = Modifier.height(Spacing.sm))
-            Text(stringResource(R.string.home_subtitle), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                stringResource(R.string.home_subtitle),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             if (BuildConfig.DEBUG) {
                 Spacer(modifier = Modifier.height(Spacing.lg))
                 QuranStatusCard(status = status, onOpenQuranDebug = onOpenQuranDebug)
@@ -78,9 +82,15 @@ internal fun HomeContent(
             Spacer(modifier = Modifier.height(Spacing.sm))
             OutlinedButton(onClick = onOpenSearch, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_open_search)) }
             Spacer(modifier = Modifier.height(Spacing.sm))
-            OutlinedButton(onClick = onOpenBookmarks, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_open_bookmarks)) }
+            OutlinedButton(
+                onClick = onOpenBookmarks,
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text(stringResource(R.string.home_open_bookmarks)) }
             Spacer(modifier = Modifier.height(Spacing.sm))
-            OutlinedButton(onClick = onOpenSettings, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_open_settings)) }
+            OutlinedButton(
+                onClick = onOpenSettings,
+                modifier = Modifier.fillMaxWidth(),
+            ) { Text(stringResource(R.string.home_open_settings)) }
         }
     }
 }
@@ -102,7 +112,13 @@ private fun QuranStatusCard(
                     Text(stringResource(R.string.home_quran_status_counts, data.surahCount, data.ayahCount))
                     Text(stringResource(R.string.home_quran_status_expected, data.expectedSurahCount, data.expectedAyahCount))
                     Text(stringResource(R.string.home_quran_status_version, data.schemaVersion))
-                    Text(stringResource(if (data.isIntegrityPassed) R.string.home_quran_status_passed else R.string.home_quran_status_failed))
+                    val integrityText =
+                        if (data.isIntegrityPassed) {
+                            R.string.home_quran_status_passed
+                        } else {
+                            R.string.home_quran_status_failed
+                        }
+                    Text(stringResource(integrityText))
                 }
             }
             OutlinedButton(onClick = onOpenQuranDebug, modifier = Modifier.fillMaxWidth()) {
