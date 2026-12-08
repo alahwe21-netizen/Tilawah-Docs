@@ -94,7 +94,8 @@ fun QuranRenderTestScreen(
                 }
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(Spacing.lg)) {
-                if (BuildConfig.DEBUG) {
+                if (false) {
+                    // Panel dinonaktifkan sementara karena force close.
                     item {
                         ArabicFontDiagnosticsPanel(modifier = Modifier.fillMaxWidth())
                     }
