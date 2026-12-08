@@ -1,5 +1,5 @@
 Attribution: Amiri Project Authors.
-Source: https://github.com/google/fonts/tree/main/ofl/amiriquran
+Source: https://github.com/aliftype/amiri/releases/tag/1.003
 
 Copyright 2010-2022 The Amiri Quran Project Authors (https://github.com/aliftype/amiri).
 
