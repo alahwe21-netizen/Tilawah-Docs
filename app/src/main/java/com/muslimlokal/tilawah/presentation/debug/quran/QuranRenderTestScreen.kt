@@ -35,10 +35,10 @@ import com.muslimlokal.tilawah.domain.repository.QuranDebugRepository
 import com.muslimlokal.tilawah.presentation.quran.removeWaqafPrecedingSpacesForDisplay
 import com.muslimlokal.tilawah.presentation.quran.reader.ArabicFontDiagnosticsPanel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 private val DEBUG_REFERENCES = listOf(1 to 1, 1 to 7, 2 to 255, 112 to 1, 113 to 1, 114 to 1, 2 to 282)
 
