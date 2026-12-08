@@ -12,7 +12,9 @@ import com.muslimlokal.tilawah.data.local.quran.QuranImporter
 import com.muslimlokal.tilawah.data.local.quran.QuranIntegrityVerifier
 import com.muslimlokal.tilawah.data.local.quran.asset.QuranManifestProvider
 import com.muslimlokal.tilawah.domain.model.quran.DebugAyah
+import com.muslimlokal.tilawah.domain.model.quran.QuranDebugStatus
 import com.muslimlokal.tilawah.domain.repository.QuranDebugRepository
+import com.muslimlokal.tilawah.domain.repository.QuranDebugStatusRepository
 import com.muslimlokal.tilawah.domain.repository.QuranIntegrityRepository
 import com.muslimlokal.tilawah.domain.repository.QuranStartupRepository
 import com.muslimlokal.tilawah.domain.usecase.quran.QuranManifestVersionProvider
@@ -43,7 +45,9 @@ class QuranStartupRepositoryImpl
 
         override suspend fun isDatabaseEmpty(): AppResult<Boolean> =
             withContext(dispatchers.io) {
-                runCatchingApp { database.surahDao().count() == 0 || database.ayahDao().count() == 0 }
+                runCatchingApp {
+                    database.surahDao().count() == 0 || database.ayahDao().count() == 0
+                }
             }
 
         override suspend fun importQuran(): AppResult<Unit> = importer.importQuran()
@@ -88,6 +92,31 @@ class QuranDebugRepositoryImpl
                                 ?: error("ayah tidak ditemukan")
                         DebugAyah(row.surah, row.ayah, row.textUthmani)
                     }
+                }
+            }
+    }
+
+class QuranDebugStatusRepositoryImpl
+    @Inject
+    constructor(
+        private val database: QuranDatabase,
+        private val verifier: QuranIntegrityVerifier,
+        private val manifestProvider: QuranManifestProvider,
+        private val dispatchers: DispatcherProvider,
+    ) : QuranDebugStatusRepository {
+        override suspend fun getStatus(): AppResult<QuranDebugStatus> =
+            withContext(dispatchers.io) {
+                runCatchingApp {
+                    val manifest = manifestProvider.get()
+                    val integrity = verifier.verify()
+                    QuranDebugStatus(
+                        surahCount = database.surahDao().count(),
+                        ayahCount = database.ayahDao().count(),
+                        expectedSurahCount = manifest.counts.surah,
+                        expectedAyahCount = manifest.counts.ayah,
+                        schemaVersion = manifest.schemaVersion,
+                        isIntegrityPassed = integrity is AppResult.Success,
+                    )
                 }
             }
     }

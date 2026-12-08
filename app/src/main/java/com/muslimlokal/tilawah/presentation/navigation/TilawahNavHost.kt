@@ -37,6 +37,7 @@ fun TilawahNavHost(
                 onOpenSearch = { navController.navigate(SearchRoute) },
                 onOpenBookmarks = { navController.navigate(BookmarksRoute) },
                 onOpenSettings = { navController.navigate(SettingsRoute) },
+                onOpenQuranDebug = { if (BuildConfig.DEBUG) navController.navigate(QuranDebugRoute) },
             )
         }
 

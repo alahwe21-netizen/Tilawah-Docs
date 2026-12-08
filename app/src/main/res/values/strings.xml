@@ -16,6 +16,15 @@
     <string name="home_open_search">Pencarian</string>
     <string name="home_open_bookmarks">Bookmark</string>
     <string name="home_open_settings">Pengaturan</string>
+    <string name="home_quran_status_title">Data Quran</string>
+    <string name="home_quran_status_loading">Memeriksa data Quran…</string>
+    <string name="home_quran_status_error">Status data Quran belum dapat dibaca.</string>
+    <string name="home_quran_status_counts">%1$d surah • %2$d ayat</string>
+    <string name="home_quran_status_expected">Target manifest: %1$d surah • %2$d ayat</string>
+    <string name="home_quran_status_version">Versi skema data: %1$d</string>
+    <string name="home_quran_status_passed">Verifikasi integritas: LULUS</string>
+    <string name="home_quran_status_failed">Verifikasi integritas: GAGAL</string>
+    <string name="home_open_quran_debug">Buka layar uji Quran</string>
 
     <string name="surah_list_title">Daftar surah</string>
     <string name="reader_title">Surah %1$d</string>

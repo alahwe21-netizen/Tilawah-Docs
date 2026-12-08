@@ -1,10 +1,12 @@
 package com.muslimlokal.tilawah.di
 
 import com.muslimlokal.tilawah.data.repository.QuranDebugRepositoryImpl
+import com.muslimlokal.tilawah.data.repository.QuranDebugStatusRepositoryImpl
 import com.muslimlokal.tilawah.data.repository.QuranIntegrityRepositoryImpl
 import com.muslimlokal.tilawah.data.repository.QuranManifestVersionProviderImpl
 import com.muslimlokal.tilawah.data.repository.QuranStartupRepositoryImpl
 import com.muslimlokal.tilawah.domain.repository.QuranDebugRepository
+import com.muslimlokal.tilawah.domain.repository.QuranDebugStatusRepository
 import com.muslimlokal.tilawah.domain.repository.QuranIntegrityRepository
 import com.muslimlokal.tilawah.domain.repository.QuranStartupRepository
 import com.muslimlokal.tilawah.domain.usecase.quran.QuranManifestVersionProvider
@@ -23,4 +25,6 @@ abstract class QuranBindingsModule {
     @Binds abstract fun bindManifestVersion(impl: QuranManifestVersionProviderImpl): QuranManifestVersionProvider
 
     @Binds abstract fun bindDebug(impl: QuranDebugRepositoryImpl): QuranDebugRepository
+
+    @Binds abstract fun bindDebugStatus(impl: QuranDebugStatusRepositoryImpl): QuranDebugStatusRepository
 }
