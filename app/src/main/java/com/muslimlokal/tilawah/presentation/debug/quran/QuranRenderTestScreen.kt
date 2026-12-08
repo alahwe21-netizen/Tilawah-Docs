@@ -4,8 +4,6 @@ import android.graphics.Typeface
 import android.util.TypedValue
 import android.view.View
 import android.widget.TextView
-import androidx.core.content.res.ResourcesCompat
-import androidx.core.widget.TextViewCompat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,6 +33,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.widget.TextViewCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -138,7 +138,7 @@ fun QuranRenderTestScreen(
                             removeWaqafPrecedingSpacesForDisplay(item.textArabic)
                         } else {
                             item.textArabic
-                    }
+                        }
                     ArabicText(text = displayText, fontScale = scale)
                 }
                 if (BuildConfig.DEBUG) {
