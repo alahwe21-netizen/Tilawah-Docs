@@ -48,18 +48,21 @@ fun QuranReaderScreen(
 @Composable
 private fun ArabicFontDiagnosticsPanel(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val fontId = remember(context) {
-        context.resources.getIdentifier(FONT_RESOURCE_NAME, FONT_RESOURCE_TYPE, context.packageName)
-    }
-    val diagnostics = remember(context, fontId) {
-        loadArabicFontDiagnostics(context, fontId)
-    }
+    val fontId =
+        remember(context) {
+            context.resources.getIdentifier(FONT_RESOURCE_NAME, FONT_RESOURCE_TYPE, context.packageName)
+        }
+    val diagnostics =
+        remember(context, fontId) {
+            loadArabicFontDiagnostics(context, fontId)
+        }
     val style = QuranArabicTextStyle
 
     Column(
-        modifier = modifier
-            .verticalScroll(rememberScrollState())
-            .padding(Spacing.md),
+        modifier =
+            modifier
+                .verticalScroll(rememberScrollState())
+                .padding(Spacing.md),
         verticalArrangement = Arrangement.spacedBy(Spacing.sm),
     ) {
         Text(
@@ -82,13 +85,11 @@ private fun FontFileDiagnostics(diagnostics: ArabicFontDiagnostics) {
     )
     DiagnosticRow(
         label = stringResource(R.string.reader_font_diagnostics_size),
-        value = diagnostics.fileSizeBytes?.toString()
-            ?: stringResource(R.string.reader_font_diagnostics_unavailable),
+        value = diagnostics.fileSizeBytes?.toString() ?: stringResource(R.string.reader_font_diagnostics_unavailable),
     )
     DiagnosticRow(
         label = stringResource(R.string.reader_font_diagnostics_sha256),
-        value = diagnostics.sha256
-            ?: stringResource(R.string.reader_font_diagnostics_unavailable),
+        value = diagnostics.sha256 ?: stringResource(R.string.reader_font_diagnostics_unavailable),
     )
 }
 
@@ -101,11 +102,12 @@ private fun GlyphDiagnostics(glyphs: List<GlyphDiagnostic>) {
     glyphs.forEach { glyph ->
         DiagnosticRow(
             label = glyph.codePoint,
-            value = if (glyph.hasGlyph) {
-                stringResource(R.string.reader_font_diagnostics_yes)
-            } else {
-                stringResource(R.string.reader_font_diagnostics_no)
-            },
+            value =
+                if (glyph.hasGlyph) {
+                    stringResource(R.string.reader_font_diagnostics_yes)
+                } else {
+                    stringResource(R.string.reader_font_diagnostics_no)
+                },
         )
     }
 }
@@ -118,13 +120,11 @@ private fun TypographyDiagnostics(style: TextStyle) {
     )
     DiagnosticRow(
         label = stringResource(R.string.reader_font_diagnostics_font_synthesis),
-        value = style.fontSynthesis?.toString()
-            ?: stringResource(R.string.reader_font_diagnostics_default),
+        value = style.fontSynthesis?.toString() ?: stringResource(R.string.reader_font_diagnostics_default),
     )
     DiagnosticRow(
         label = stringResource(R.string.reader_font_diagnostics_font_weight),
-        value = style.fontWeight?.weight?.toString()
-            ?: stringResource(R.string.reader_font_diagnostics_default),
+        value = style.fontWeight?.weight?.toString() ?: stringResource(R.string.reader_font_diagnostics_default),
     )
     DiagnosticRow(
         label = stringResource(R.string.reader_font_diagnostics_letter_spacing),
@@ -185,8 +185,7 @@ private fun loadArabicFontDiagnostics(
     }
 
     val fontBytes = context.resources.openRawResource(fontId).use { it.readBytes() }
-    val typeface = androidx.core.content.res.ResourcesCompat.getFont(context, fontId)
-        ?: Typeface.DEFAULT
+    val typeface = androidx.core.content.res.ResourcesCompat.getFont(context, fontId) ?: Typeface.DEFAULT
     val paint = Paint().apply { this.typeface = typeface }
     return ArabicFontDiagnostics(
         resourceName = context.resources.getResourceName(fontId),
