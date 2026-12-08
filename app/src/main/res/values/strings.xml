@@ -28,6 +28,25 @@
 
     <string name="surah_list_title">Daftar surah</string>
     <string name="reader_title">Surah %1$d</string>
+    <string name="reader_font_diagnostics_title">Diagnostik font</string>
+    <string name="reader_font_diagnostics_resource">Resource font</string>
+    <string name="reader_font_diagnostics_size">Ukuran file (byte)</string>
+    <string name="reader_font_diagnostics_sha256">SHA-256 file</string>
+    <string name="reader_font_diagnostics_glyphs">Glyph code point</string>
+    <string name="reader_font_diagnostics_active_values">Nilai aktif ArabicText</string>
+    <string name="reader_font_diagnostics_font_synthesis">fontSynthesis</string>
+    <string name="reader_font_diagnostics_font_weight">fontWeight</string>
+    <string name="reader_font_diagnostics_letter_spacing">letterSpacing</string>
+    <string name="reader_font_diagnostics_line_height">lineHeight</string>
+    <string name="reader_font_diagnostics_include_font_padding">includeFontPadding</string>
+    <string name="reader_font_diagnostics_include_font_padding_unavailable">tidak tersedia di API ini</string>
+    <string name="reader_font_diagnostics_text_direction">textDirection</string>
+    <string name="reader_font_diagnostics_text_align">textAlign</string>
+    <string name="reader_font_diagnostics_missing">Tidak ada resource font</string>
+    <string name="reader_font_diagnostics_unavailable">Tidak tersedia</string>
+    <string name="reader_font_diagnostics_default">Default</string>
+    <string name="reader_font_diagnostics_yes">YA</string>
+    <string name="reader_font_diagnostics_no">TIDAK</string>
     <string name="search_title">Pencarian</string>
     <string name="bookmarks_title">Bookmark</string>
     <string name="settings_title">Pengaturan</string>
