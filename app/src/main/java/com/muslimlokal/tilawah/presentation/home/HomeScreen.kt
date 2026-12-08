@@ -139,16 +139,17 @@ private fun QuranStatusCard(
 private fun HomeContentPreview() {
     TilawahTheme {
         HomeContent(
-            status = QuranDebugStatusUiState.Success(
-                QuranDebugStatus(
-                    surahCount = 114,
-                    ayahCount = 6236,
-                    expectedSurahCount = 114,
-                    expectedAyahCount = 6236,
-                    schemaVersion = 1,
-                    isIntegrityPassed = true,
+            status =
+                QuranDebugStatusUiState.Success(
+                    QuranDebugStatus(
+                        surahCount = 114,
+                        ayahCount = 6236,
+                        expectedSurahCount = 114,
+                        expectedAyahCount = 6236,
+                        schemaVersion = 1,
+                        isIntegrityPassed = true,
+                    ),
                 ),
-            ),
             onOpenSurahList = {},
             onOpenSearch = {},
             onOpenBookmarks = {},
