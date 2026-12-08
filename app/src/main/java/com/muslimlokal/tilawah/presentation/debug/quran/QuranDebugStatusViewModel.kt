@@ -13,7 +13,11 @@ import kotlinx.coroutines.launch
 
 sealed interface QuranDebugStatusUiState {
     data object Loading : QuranDebugStatusUiState
-    data class Success(val status: QuranDebugStatus) : QuranDebugStatusUiState
+
+    data class Success(
+        val status: QuranDebugStatus,
+    ) : QuranDebugStatusUiState
+
     data object Error : QuranDebugStatusUiState
 }
 
@@ -23,15 +27,16 @@ class QuranDebugStatusViewModel
     constructor(
         private val getStatus: GetQuranDebugStatusUseCase,
     ) : ViewModel() {
-        private val _uiState = MutableStateFlow<QuranDebugStatusUiState>(QuranDebugStatusUiState.Loading)
-        val uiState: StateFlow<QuranDebugStatusUiState> = _uiState
+    private val _uiState = MutableStateFlow<QuranDebugStatusUiState>(QuranDebugStatusUiState.Loading)
+    val uiState: StateFlow<QuranDebugStatusUiState> = _uiState
 
-        init {
-            viewModelScope.launch {
-                _uiState.value = when (val result = getStatus()) {
+    init {
+        viewModelScope.launch {
+            _uiState.value =
+                when (val result = getStatus()) {
                     is AppResult.Success -> QuranDebugStatusUiState.Success(result.data)
                     is AppResult.Failure -> QuranDebugStatusUiState.Error
                 }
-            }
         }
     }
+}

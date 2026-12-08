@@ -105,8 +105,14 @@ private fun QuranStatusCard(
         Column(modifier = Modifier.padding(Spacing.md), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text(stringResource(R.string.home_quran_status_title), style = MaterialTheme.typography.titleMedium)
             when (status) {
-                QuranDebugStatusUiState.Loading -> Text(stringResource(R.string.home_quran_status_loading))
-                QuranDebugStatusUiState.Error -> Text(stringResource(R.string.home_quran_status_error))
+                QuranDebugStatusUiState.Loading -> {
+                    Text(stringResource(R.string.home_quran_status_loading))
+                }
+
+                QuranDebugStatusUiState.Error -> {
+                    Text(stringResource(R.string.home_quran_status_error))
+                }
+
                 is QuranDebugStatusUiState.Success -> {
                     val data = status.status
                     Text(stringResource(R.string.home_quran_status_counts, data.surahCount, data.ayahCount))
@@ -133,8 +139,14 @@ private fun QuranStatusCard(
 private fun HomeContentPreview() {
     TilawahTheme {
         HomeContent(
-            status = QuranDebugStatusUiState.Success(QuranDebugStatus(114, 6236, 114, 6236, 1, true)),
-            onOpenSurahList = {}, onOpenSearch = {}, onOpenBookmarks = {}, onOpenSettings = {}, onOpenQuranDebug = {},
+            status = QuranDebugStatusUiState.Success(
+                QuranDebugStatus(114, 6236, 114, 6236, 1, true),
+            ),
+            onOpenSurahList = {},
+            onOpenSearch = {},
+            onOpenBookmarks = {},
+            onOpenSettings = {},
+            onOpenQuranDebug = {},
         )
     }
 }
