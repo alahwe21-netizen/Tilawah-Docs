@@ -33,6 +33,7 @@ import com.muslimlokal.tilawah.core.designsystem.theme.TilawahTheme
 import com.muslimlokal.tilawah.core.designsystem.theme.TilawahThemeMode
 import com.muslimlokal.tilawah.domain.model.quran.DebugAyah
 import com.muslimlokal.tilawah.domain.repository.QuranDebugRepository
+import com.muslimlokal.tilawah.presentation.quran.removeWaqafPrecedingSpacesForDisplay
 import com.muslimlokal.tilawah.presentation.quran.reader.ArabicFontDiagnosticsPanel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -102,7 +103,13 @@ fun QuranRenderTestScreen(
                 }
                 items(ayahs, key = { "${it.surah}:${it.ayah}" }) { item ->
                     Text(stringResource(R.string.quran_debug_reference, item.surah, item.ayah), style = MaterialTheme.typography.labelLarge)
-                    ArabicText(text = item.textArabic, fontScale = scale)
+                    val displayText =
+                        if (item.surah == 2 && item.ayah == 282) {
+                            removeWaqafPrecedingSpacesForDisplay(item.textArabic)
+                        } else {
+                            item.textArabic
+                        }
+                    ArabicText(text = displayText, fontScale = scale)
                 }
             }
         }
