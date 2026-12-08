@@ -24,7 +24,6 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
-import com.muslimlokal.tilawah.BuildConfig
 import com.muslimlokal.tilawah.R
 import com.muslimlokal.tilawah.core.common.AppResult
 import com.muslimlokal.tilawah.core.designsystem.component.ArabicText
@@ -34,6 +33,7 @@ import com.muslimlokal.tilawah.core.designsystem.theme.TilawahThemeMode
 import com.muslimlokal.tilawah.domain.model.quran.DebugAyah
 import com.muslimlokal.tilawah.domain.repository.QuranDebugRepository
 import com.muslimlokal.tilawah.presentation.quran.reader.ArabicFontDiagnosticsPanel
+import com.muslimlokal.tilawah.presentation.quran.removeWaqafPrecedingSpacesForDisplay
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -95,14 +95,20 @@ fun QuranRenderTestScreen(
             }
             LazyColumn(verticalArrangement = Arrangement.spacedBy(Spacing.lg)) {
                 if (false) {
-                    // Panel dinonaktifkan sementara karena force close.
+                    // Panel dinonaktifkan karena force close.
                     item {
                         ArabicFontDiagnosticsPanel(modifier = Modifier.fillMaxWidth())
                     }
                 }
                 items(ayahs, key = { "${it.surah}:${it.ayah}" }) { item ->
                     Text(stringResource(R.string.quran_debug_reference, item.surah, item.ayah), style = MaterialTheme.typography.labelLarge)
-                    ArabicText(text = item.textArabic, fontScale = scale)
+                    val displayText =
+                        if (item.surah == 2 && item.ayah == 282) {
+                            removeWaqafPrecedingSpacesForDisplay(item.textArabic)
+                        } else {
+                            item.textArabic
+                        }
+                    ArabicText(text = displayText, fontScale = scale)
                 }
             }
         }
