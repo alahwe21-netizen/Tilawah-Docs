@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.FilterChip
@@ -72,8 +73,13 @@ fun QuranRenderTestScreen(
     var scale by remember { mutableFloatStateOf(1f) }
     var theme by remember { mutableStateOf(TilawahThemeMode.Light) }
     TilawahTheme(themeMode = theme) {
-        Column(modifier.fillMaxSize().padding(Spacing.md)) {
+        Column(modifier.fillMaxSize().statusBarsPadding().padding(Spacing.md)) {
             Text(stringResource(R.string.quran_debug_title), style = MaterialTheme.typography.titleLarge)
+            Text(
+                text = stringResource(R.string.quran_debug_font_label),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(Spacing.sm), modifier = Modifier.padding(vertical = Spacing.sm)) {
                 listOf(1f, 1.5f, 2f).forEach { option ->
                     FilterChip(selected = scale == option, onClick = { scale = option }, label = { Text(option.toString()) })
