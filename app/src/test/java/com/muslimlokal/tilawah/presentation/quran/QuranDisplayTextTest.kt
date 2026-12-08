@@ -19,15 +19,16 @@ class QuranDisplayTextTest {
     @Test
     fun `code point selain spasi target tetap sama dan berurutan`() {
         val waqafCodePoints = (0x06D6..0x06DC).toList() + 0x06E2
-        val sourceCodePoints = buildList {
-            add(0x0628)
-            waqafCodePoints.forEach { codePoint ->
+        val sourceCodePoints =
+            buildList {
+                add(0x0628)
+                waqafCodePoints.forEach { codePoint ->
+                    add(0x0020)
+                    add(codePoint)
+                }
                 add(0x0020)
-                add(codePoint)
+                add(0x062A)
             }
-            add(0x0020)
-            add(0x062A)
-        }
         val source = codePointString(sourceCodePoints)
         val expected = listOf(0x0628) + waqafCodePoints + listOf(0x0020, 0x062A)
 
@@ -46,9 +47,10 @@ class QuranDisplayTextTest {
 
     private fun codePointString(vararg codePoints: Int): String = codePointString(codePoints.toList())
 
-    private fun codePointString(codePoints: List<Int>): String = buildString {
-        codePoints.forEach(::appendCodePoint)
-    }
+    private fun codePointString(codePoints: List<Int>): String =
+        buildString {
+            codePoints.forEach(::appendCodePoint)
+        }
 
     private fun String.toCodePoints(): List<Int> = map(Char::code)
 }
