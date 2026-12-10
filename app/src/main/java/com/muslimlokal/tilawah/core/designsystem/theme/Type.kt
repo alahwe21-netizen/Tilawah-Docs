@@ -63,7 +63,7 @@ val QuranArabicTextStyle =
         fontWeight = FontWeight.Normal,
         fontSynthesis = FontSynthesis.None,
         fontSize = 24.sp,
-        lineHeight = 48.sp,
+        lineHeight = 56.sp,
         letterSpacing = 0.sp,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         textDirection = TextDirection.Rtl,
