@@ -211,7 +211,7 @@ private fun ByteArray.sha256(): String =
         "%02x".format(byte)
     }
 
-private const val FONT_RESOURCE_NAME = "amiri_quran"
+private const val FONT_RESOURCE_NAME = "uthmanic_hafs"
 private const val FONT_RESOURCE_TYPE = "font"
 private val CODE_POINTS =
     listOf(

@@ -16,8 +16,8 @@ class ArabicFontCoverageTest {
     }
 
     private val fontFile: File by lazy {
-        val fromApp = File("src/main/res/font/amiri_quran.ttf")
-        if (fromApp.isFile) fromApp else File("app/src/main/res/font/amiri_quran.ttf")
+        val fromApp = File("src/main/res/font/uthmanic_hafs.ttf")
+        if (fromApp.isFile) fromApp else File("app/src/main/res/font/uthmanic_hafs.ttf")
     }
 
     @Test

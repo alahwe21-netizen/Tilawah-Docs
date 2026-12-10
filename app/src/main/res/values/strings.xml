@@ -7,13 +7,8 @@
     <string name="action_retry">Coba lagi</string>
     <string name="startup_preparing_mushaf">Menyiapkan mushaf…</string>
     <string name="quran_debug_title">Uji tampilan mushaf</string>
-    <string name="quran_debug_font_label">Font Arab: Amiri Quran Regular</string>
+    <string name="quran_debug_font_label">Font Arab: KFGQPC Uthmanic HAFS</string>
     <string name="quran_debug_reference">Surah %1$d, ayat %2$d</string>
-    <string name="quran_debug_waqaf_compare_title">Perbandingan render tanda waqaf</string>
-    <string name="quran_debug_waqaf_compare_a">A. Compose Text, font saat ini, spasi dihapus</string>
-    <string name="quran_debug_waqaf_compare_b">B. Compose Text, font rilis resmi, spasi dihapus</string>
-    <string name="quran_debug_waqaf_compare_c">C. Compose Text, font rilis resmi, teks asli</string>
-    <string name="quran_debug_waqaf_compare_d">D. TextView, font rilis resmi, teks asli, RTL</string>
 
     <string name="home_title">Tilawah</string>
     <string name="home_subtitle">Mulai dengan tenang, tanpa terburu-buru.</string>

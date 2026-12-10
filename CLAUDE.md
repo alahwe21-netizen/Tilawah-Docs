@@ -11,7 +11,7 @@
 4. **DILARANG** AI/LLM menghasilkan teks Arab Quran; output hanya referensi `surah:ayah` yang divalidasi terhadap DB lokal.
 5. **DILARANG** menampilkan potongan ayat (`…`, `maxLines`, `ellipsis`) yang bisa dibaca sebagai ayat utuh.
 6. **DILARANG** mengunci fitur ibadah dasar di balik Pro: mushaf, tracker, target, streak, pengingat, bookmark, catatan, pencarian, statistik dasar.
-7. Teks Arab hanya dirender lewat `ArabicText` (RTL, font Amiri Quran, tanpa `letterSpacing`, tanpa `TextAlign.Justify`, tanpa bold sintetis).
+7. Teks Arab hanya dirender lewat `ArabicText` (RTL, font KFGQPC Uthmanic HAFS, tanpa `letterSpacing`, tanpa `TextAlign.Justify`, tanpa bold sintetis).
 8. Terjemahan **WAJIB** disertai atribusi sumber di `AboutScreen`; Tanzil wajib diatribusikan dengan tautan.
 9. Layar output AI **WAJIB** menampilkan `AiDisclaimerBanner` permanen: "Renungan ini bantuan AI, bukan tafsir. Rujuk ulama untuk pemahaman." Ada UI test.
 10. Nada UI tenang, tidak menghakimi. **DILARANG** copy yang membuat bersalah ("Kamu gagal!", "Streakmu hilang!").

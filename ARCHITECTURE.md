@@ -53,7 +53,7 @@ Aset bundled (APK):
   assets/quran/quran-simple-clean.json ← untuk pencarian saja
   assets/quran/id.indonesian.json      ← terjemahan
   assets/quran/manifest.json           ← checksum + jumlah + atribusi
-  assets/fonts/AmiriQuran-Regular.ttf  ← lisensi OFL
+  assets/fonts/uthmanic_hafs.ttf  ← lisensi KFGQPC Uthmanic HAFS
 ```
 
 ---
@@ -74,9 +74,9 @@ app/src/main/
 │   └── licenses/
 │       ├── TANZIL_LICENSE.txt
 │       ├── TERJEMAHAN_SOURCE.txt
-│       └── AMIRI_OFL.txt
+│       └── KFGQPC_UTHMANIC_HAFS.txt
 ├── res/
-│   ├── font/amiri_quran.ttf
+│   ├── font/uthmanic_hafs.ttf
 │   ├── values/strings.xml            (default: Indonesia)
 │   ├── values-en/strings.xml         (opsional, pasca MVP)
 │   ├── values/colors.xml             (hanya warna dasar untuk theme XML/splash)
@@ -687,7 +687,7 @@ class QuranAssetIntegrityTest {
 
 ### 9.7 Rendering Arab
 
-- Font: **Amiri Quran** (lisensi SIL OFL) di `res/font/amiri_quran.ttf`. Alternatif: KFGQPC Uthmanic Hafs — **hanya** jika lisensinya sudah Anda verifikasi untuk distribusi di aplikasi.
+- Font: **KFGQPC Uthmanic HAFS** (lisensi SIL OFL) di `res/font/uthmanic_hafs.ttf`. Alternatif: KFGQPC Uthmanic Hafs — **hanya** jika lisensinya sudah Anda verifikasi untuk distribusi di aplikasi.
 - `ArabicText` composable memaksa `LayoutDirection.Rtl`, `lineHeight` longgar, **tanpa** `letterSpacing` (merusak penyambungan huruf Arab), tanpa `maxLines`/ellipsis di reader.
 - Ini hal yang diverifikasi **visual** di Minggu 2 (lihat ROADMAP).
 
