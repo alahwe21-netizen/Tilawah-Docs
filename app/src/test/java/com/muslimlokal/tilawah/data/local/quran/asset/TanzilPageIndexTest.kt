@@ -22,19 +22,20 @@ class TanzilPageIndexTest {
     }
 
     private val quranVerses: List<QuranAyahAsset> by lazy {
-        Json.decodeFromString<List<QuranAyahAsset>>(
-            File(quranAssetsDir, "quran-uthmani.json").readText(Charsets.UTF_8),
-        )
-            .sortedWith(compareBy(QuranAyahAsset::s, QuranAyahAsset::a))
+        Json
+            .decodeFromString<List<QuranAyahAsset>>(
+                File(quranAssetsDir, "quran-uthmani.json").readText(Charsets.UTF_8),
+            ).sortedWith(compareBy(QuranAyahAsset::s, QuranAyahAsset::a))
     }
 
     @Test
     fun `metadata Tanzil berisi tepat 604 halaman dengan nomor dan batas awal naik ketat`() {
         assertEquals(604, pageIndex.pageCount)
         assertEquals(6236, pageIndex.verseCount)
-        val starts = (1..pageIndex.pageCount).map { page ->
-            requireNotNull(pageIndex.getRangeOfPage(page)).also { assertEquals(page, it.page) }.start
-        }
+        val starts =
+            (1..pageIndex.pageCount).map { page ->
+                requireNotNull(pageIndex.getRangeOfPage(page)).also { assertEquals(page, it.page) }.start
+            }
         assertEquals(QuranVerseReference(sura = 1, aya = 1), starts.first())
         for ((previous, current) in starts.zipWithNext()) {
             assertTrue(
