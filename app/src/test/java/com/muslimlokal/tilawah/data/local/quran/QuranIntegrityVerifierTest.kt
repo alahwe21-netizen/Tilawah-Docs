@@ -6,6 +6,7 @@ import com.muslimlokal.tilawah.core.common.DispatcherProvider
 import com.muslimlokal.tilawah.data.local.quran.asset.QuranCounts
 import com.muslimlokal.tilawah.data.local.quran.asset.QuranManifest
 import com.muslimlokal.tilawah.data.local.quran.asset.QuranManifestProvider
+import com.muslimlokal.tilawah.data.local.quran.asset.QuranPageIndexSource
 import com.muslimlokal.tilawah.data.local.quran.asset.QuranTextSource
 import com.muslimlokal.tilawah.data.local.quran.asset.TranslationSource
 import com.muslimlokal.tilawah.data.local.quran.dao.AyahDao
@@ -132,6 +133,18 @@ class QuranIntegrityVerifierTest {
                 schemaVersion = 1,
                 quranText = QuranTextSource("Tanzil.net", "quran-uthmani", "1.1", "2026-12-07", "https://tanzil.net/download/"),
                 translation = TranslationSource("id.indonesian", "Tanzil", "Tanzil"),
+                pageIndex =
+                    QuranPageIndexSource(
+                        source = "Tanzil.net",
+                        sourceVersion = "1.0",
+                        copyright = "(C) 2008-2009 Tanzil.info",
+                        license = "cc-by",
+                        url = "https://tanzil.net/res/text/metadata/quran-data.xml",
+                        attribution = "Tanzil",
+                        fileName = "quran-data.xml",
+                        pageCount = 604,
+                        manualContent = "TODO",
+                    ),
                 counts = QuranCounts(surah = 1, ayah = 1),
                 files = emptyList(),
                 contentHash = expectedHash,

@@ -12,6 +12,17 @@
     "source": "Indonesian Ministry of Religious Affairs (via Tanzil.net, Last Update: June 4, 2010)",
     "attribution": "Terjemahan Bahasa Indonesia: Kementerian Agama RI (sumber: Tanzil.net)"
   },
+  "pageIndex": {
+    "source": "Tanzil.net",
+    "sourceVersion": "1.0",
+    "copyright": "(C) 2008-2009 Tanzil.info",
+    "license": "cc-by",
+    "url": "https://tanzil.net/res/text/metadata/quran-data.xml",
+    "attribution": "Metadata halaman Mushaf: Tanzil.info / Tanzil.net",
+    "fileName": "quran-data.xml",
+    "pageCount": 604,
+    "manualContent": "TODO"
+  },
   "counts": {
     "surah": 114,
     "ayah": 6236
@@ -32,6 +43,10 @@
     {
       "name": "surahs.json",
       "sha256": "e79fb192275af700d604dedf0d37e791a4e3bad916cbc95f9a2a1eea1f7d935e"
+    },
+    {
+      "name": "quran-data.xml",
+      "sha256": "423afa57b81ccee79a4f15a2df1b8aa6a6c06498cfe8ce12e627adc41512c4a9"
     }
   ],
   "contentHash": "4f6eb7ae49cf8a164421de84cbe7c2fc7eb2d62979be8b6ae4c302004da6f2a8"
