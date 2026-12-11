@@ -7,6 +7,7 @@ data class QuranManifest(
     val schemaVersion: Int,
     val quranText: QuranTextSource,
     val translation: TranslationSource,
+    val pageIndex: QuranPageIndexSource,
     val counts: QuranCounts,
     val files: List<QuranAssetFile>,
     val contentHash: String,
@@ -26,6 +27,19 @@ data class TranslationSource(
     val id: String,
     val source: String,
     val attribution: String,
+)
+
+@Serializable
+data class QuranPageIndexSource(
+    val source: String,
+    val sourceVersion: String,
+    val copyright: String,
+    val license: String,
+    val url: String,
+    val attribution: String,
+    val fileName: String,
+    val pageCount: Int,
+    val manualContent: String,
 )
 
 @Serializable
