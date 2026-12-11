@@ -87,7 +87,7 @@ class TanzilPageIndex private constructor(
             require(pageNodes.length == expectedPageCount) {
                 "Expected $expectedPageCount pages, found ${pageNodes.length}"
             }
-            val pageStarts = buildList {
+            val pageStarts = buildList<Int> {
                 for (pageIndex in 0 until pageNodes.length) {
                     val pageElement = pageNodes.item(pageIndex) as Element
                     val pageNumber = pageElement.requiredInt("index")
