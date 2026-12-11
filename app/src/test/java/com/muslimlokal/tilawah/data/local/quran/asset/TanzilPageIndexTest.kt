@@ -22,7 +22,9 @@ class TanzilPageIndexTest {
     }
 
     private val quranVerses: List<QuranAyahAsset> by lazy {
-        Json.decodeFromString(File(quranAssetsDir, "quran-uthmani.json").readText(Charsets.UTF_8))
+        Json.decodeFromString<List<QuranAyahAsset>>(
+            File(quranAssetsDir, "quran-uthmani.json").readText(Charsets.UTF_8),
+        )
             .sortedWith(compareBy(QuranAyahAsset::s, QuranAyahAsset::a))
     }
 
