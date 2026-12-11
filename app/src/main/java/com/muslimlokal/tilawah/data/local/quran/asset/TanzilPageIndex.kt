@@ -99,7 +99,10 @@ class TanzilPageIndex private constructor(
                         )
                     val ordinal = ordinalByVerse[reference]
                         ?: error("Page $pageNumber starts at an unknown ayah: ${reference.sura}:${reference.aya}")
-                    require(isEmpty() || ordinal > last()) { "Page starts must be strictly increasing" }
+                    val previousOrdinal = lastOrNull()
+                    require(previousOrdinal == null || ordinal > previousOrdinal) {
+                        "Page starts must be strictly increasing"
+                    }
                     add(ordinal)
                 }
             }
