@@ -5,7 +5,10 @@ interface PageIndex {
 
     val verseCount: Int
 
-    fun getPageOf(sura: Int, aya: Int): Int?
+    fun getPageOf(
+        sura: Int,
+        aya: Int,
+    ): Int?
 
     fun getRangeOfPage(page: Int): QuranPageRange?
 }

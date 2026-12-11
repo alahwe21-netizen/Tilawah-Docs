@@ -20,7 +20,10 @@ class TanzilPageIndex private constructor(
     override val verseCount: Int
         get() = verses.size
 
-    override fun getPageOf(sura: Int, aya: Int): Int? {
+    override fun getPageOf(
+        sura: Int,
+        aya: Int,
+    ): Int? {
         val ordinal = ordinalByVerse[QuranVerseReference(sura, aya)] ?: return null
         var low = 0
         var high = pageStartOrdinals.lastIndex
@@ -53,31 +56,33 @@ class TanzilPageIndex private constructor(
             expectedPageCount: Int,
             expectedVerseCount: Int,
         ): TanzilPageIndex {
-            val factory = DocumentBuilderFactory.newInstance().apply {
-                setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true)
-                setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
-                setFeature("http://xml.org/sax/features/external-general-entities", false)
-                setFeature("http://xml.org/sax/features/external-parameter-entities", false)
-                isXIncludeAware = false
-                isExpandEntityReferences = false
-            }
+            val factory =
+                DocumentBuilderFactory.newInstance().apply {
+                    setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true)
+                    setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
+                    setFeature("http://xml.org/sax/features/external-general-entities", false)
+                    setFeature("http://xml.org/sax/features/external-parameter-entities", false)
+                    isXIncludeAware = false
+                    isExpandEntityReferences = false
+                }
             val document = factory.newDocumentBuilder().parse(input)
             val surahNodes = document.getElementsByTagName("sura")
             require(surahNodes.length == 114) { "Tanzil metadata must contain 114 surah records" }
 
-            val verses = buildList {
-                for (surahIndex in 0 until surahNodes.length) {
-                    val surahElement = surahNodes.item(surahIndex) as Element
-                    val sura = surahElement.requiredInt("index")
-                    require(sura == surahIndex + 1) { "Unexpected surah order at $sura" }
-                    require(surahElement.requiredInt("start") == size) { "Invalid cumulative offset for surah $sura" }
-                    val ayahCount = surahElement.requiredInt("ayas")
-                    require(ayahCount > 0) { "Surah $sura has no ayahs" }
-                    for (aya in 1..ayahCount) {
-                        add(QuranVerseReference(sura = sura, aya = aya))
+            val verses =
+                buildList {
+                    for (surahIndex in 0 until surahNodes.length) {
+                        val surahElement = surahNodes.item(surahIndex) as Element
+                        val sura = surahElement.requiredInt("index")
+                        require(sura == surahIndex + 1) { "Unexpected surah order at $sura" }
+                        require(surahElement.requiredInt("start") == size) { "Invalid cumulative offset for surah $sura" }
+                        val ayahCount = surahElement.requiredInt("ayas")
+                        require(ayahCount > 0) { "Surah $sura has no ayahs" }
+                        for (aya in 1..ayahCount) {
+                            add(QuranVerseReference(sura = sura, aya = aya))
+                        }
                     }
                 }
-            }
             require(verses.size == expectedVerseCount) {
                 "Expected $expectedVerseCount ayahs, found ${verses.size}"
             }
@@ -87,25 +92,29 @@ class TanzilPageIndex private constructor(
             require(pageNodes.length == expectedPageCount) {
                 "Expected $expectedPageCount pages, found ${pageNodes.length}"
             }
-            val pageStarts = buildList<Int> {
-                for (pageIndex in 0 until pageNodes.length) {
-                    val pageElement = pageNodes.item(pageIndex) as Element
-                    val pageNumber = pageElement.requiredInt("index")
-                    require(pageNumber == pageIndex + 1) { "Page indices must be consecutive from 1" }
-                    val reference =
-                        QuranVerseReference(
-                            sura = pageElement.requiredInt("sura"),
-                            aya = pageElement.requiredInt("aya"),
-                        )
-                    val ordinal = ordinalByVerse[reference]
-                        ?: error("Page $pageNumber starts at an unknown ayah: ${reference.sura}:${reference.aya}")
-                    val previousOrdinal = lastOrNull()
-                    require(previousOrdinal == null || ordinal > previousOrdinal) {
-                        "Page starts must be strictly increasing"
+            val pageStarts =
+                buildList<Int> {
+                    for (pageIndex in 0 until pageNodes.length) {
+                        val pageElement = pageNodes.item(pageIndex) as Element
+                        val pageNumber = pageElement.requiredInt("index")
+                        require(pageNumber == pageIndex + 1) { "Page indices must be consecutive from 1" }
+                        val reference =
+                            QuranVerseReference(
+                                sura = pageElement.requiredInt("sura"),
+                                aya = pageElement.requiredInt("aya"),
+                            )
+                        val ordinal =
+                            ordinalByVerse[reference]
+                                ?: error(
+                                    "Page $pageNumber starts at an unknown ayah: ${reference.sura}:${reference.aya}",
+                                )
+                        val previousOrdinal = lastOrNull()
+                        require(previousOrdinal == null || ordinal > previousOrdinal) {
+                            "Page starts must be strictly increasing"
+                        }
+                        add(ordinal)
                     }
-                    add(ordinal)
                 }
-            }
             require(pageStarts.firstOrNull() == 0) { "Page 1 must start at 1:1" }
             return TanzilPageIndex(verses = verses, pageStartOrdinals = pageStarts)
         }
