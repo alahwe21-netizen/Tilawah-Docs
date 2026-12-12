@@ -1,0 +1,16 @@
+KFGQPC Uthmanic Script HAFS
+
+Font source:
+https://raw.githubusercontent.com/nuqayah/qpc-fonts/master/various/UthmanicHafs1%20Ver09.otf
+
+Upstream repository:
+https://github.com/nuqayah/qpc-fonts
+
+The font is property of the King Fahd Glorious Quran Printing Complex.
+The Uthmanic Script License states that the font may not be reproduced or
+modified without express written approval from the King Fahd Glorious Quran
+Printing Complex. The binary bundled in this project is the unmodified file, stored as
+`uthmanic_hafs.ttf` for Android resource naming, retrieved from the source URL above.
+
+Before public distribution, verify that the project has the required written
+permission for embedding and redistributing this font in the APK.

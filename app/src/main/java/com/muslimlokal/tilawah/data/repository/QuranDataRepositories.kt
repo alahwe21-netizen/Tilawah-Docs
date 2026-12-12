@@ -12,13 +12,16 @@ import com.muslimlokal.tilawah.data.local.quran.QuranImporter
 import com.muslimlokal.tilawah.data.local.quran.QuranIntegrityVerifier
 import com.muslimlokal.tilawah.data.local.quran.asset.QuranManifestProvider
 import com.muslimlokal.tilawah.domain.model.quran.DebugAyah
+import com.muslimlokal.tilawah.domain.model.quran.QuranReaderAyah
 import com.muslimlokal.tilawah.domain.model.quran.QuranDebugStatus
 import com.muslimlokal.tilawah.domain.repository.QuranDebugRepository
 import com.muslimlokal.tilawah.domain.repository.QuranDebugStatusRepository
 import com.muslimlokal.tilawah.domain.repository.QuranIntegrityRepository
+import com.muslimlokal.tilawah.domain.repository.QuranJuzRepository
 import com.muslimlokal.tilawah.domain.repository.QuranStartupRepository
 import com.muslimlokal.tilawah.domain.usecase.quran.QuranManifestVersionProvider
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
@@ -90,11 +93,51 @@ class QuranDebugRepositoryImpl
                         val row =
                             database.ayahDao().find(surah, ayah)
                                 ?: error("ayah tidak ditemukan")
-                        DebugAyah(row.surah, row.ayah, row.textUthmani)
+                        DebugAyah(row.surah, row.ayah, row.textUthmani.sanitizeArabicTextForRender())
                     }
                 }
             }
     }
+
+class QuranJuzRepositoryImpl
+    @Inject
+    constructor(
+        private val database: QuranDatabase,
+    ) : QuranJuzRepository {
+        override fun observeJuzList() = database.ayahDao().observeJuzList()
+
+        override fun observeAyahsByJuz(juz: Int) =
+            database.ayahDao().observeByJuz(juz).map { rows -> rows.map { it.toReaderAyah() } }
+
+        override fun observeAyahsBySurah(surah: Int) =
+            database.ayahDao().observeBySurah(surah).map { rows -> rows.map { it.toReaderAyah() } }
+
+        private fun com.muslimlokal.tilawah.data.local.quran.entity.AyahEntity.toReaderAyah() =
+            QuranReaderAyah(surah = surah, ayah = ayah, textUthmani = textUthmani)
+    }
+
+private fun String.sanitizeArabicTextForRender(): String =
+    buildString(length) {
+        var index = 0
+        while (index < this@sanitizeArabicTextForRender.length) {
+            val codePoint = this@sanitizeArabicTextForRender.codePointAt(index)
+            if (codePoint !in INVISIBLE_LAYOUT_CODE_POINTS) {
+                appendCodePoint(codePoint)
+            }
+            index += Character.charCount(codePoint)
+        }
+    }
+
+private val INVISIBLE_LAYOUT_CODE_POINTS =
+    setOf(
+        0x200B,
+        0x200C,
+        0x200D,
+        0x200E,
+        0x200F,
+        0x2060,
+        0xFEFF,
+    )
 
 class QuranDebugStatusRepositoryImpl
     @Inject

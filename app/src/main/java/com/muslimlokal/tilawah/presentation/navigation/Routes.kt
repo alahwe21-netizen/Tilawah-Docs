@@ -8,8 +8,11 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object SurahListRoute
 
+@Serializable data object JuzListRoute
+
 @Serializable data class ReaderRoute(
-    val surah: Int,
+    val surah: Int? = null,
+    val juzId: Int? = null,
 )
 
 @Serializable data object SearchRoute

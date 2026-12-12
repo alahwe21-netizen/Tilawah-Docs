@@ -45,7 +45,7 @@
 | Pesan error | `error_<AppError>` | `error_network`, `error_data_corrupt` |
 | Drawable | `ic_<nama>` / `img_<nama>` | `ic_bookmark_filled` |
 | Dimensi | Dipakai lewat objek `Spacing` Compose, bukan XML | `Spacing.md` |
-| Font | `amiri_quran` | — |
+| Font | `uthmanic_hafs` | — |
 | Notification channel ID | konstanta di kode | `CHANNEL_DAILY_REMINDER` |
 
 ---
@@ -226,7 +226,7 @@ Aktifkan: detekt/ktlint di CI, `allWarningsAsErrors = true` untuk modul sendiri,
 4. **DILARANG** AI (LLM maupun asisten kode) menghasilkan teks Arab Quran. Output LLM hanya referensi `surah:ayah` yang divalidasi.
 5. **DILARANG** menampilkan potongan ayat (terpotong dengan "…", `maxLines`, `ellipsis`) di tempat yang bisa dibaca sebagai teks Quran utuh. Jika ringkasan diperlukan, tampilkan referensi + terjemahan lengkap, atau teks Arab penuh.
 6. **DILARANG** menaruh fitur ibadah dasar di balik Pro: mushaf, tracker, target, streak, pengingat, bookmark, catatan, pencarian, statistik dasar. Setiap PR yang menyentuh `EntitlementCheck` wajib menyatakan fitur apa yang di-gate; reviewer menolak jika termasuk daftar ini.
-7. Teks Arab hanya dirender lewat `ArabicText` (RTL, font Amiri Quran, tanpa `letterSpacing`, tanpa `TextAlign.Justify` yang merusak sambungan huruf, tanpa `fontSynthesis` tebal buatan).
+7. Teks Arab hanya dirender lewat `ArabicText` (RTL, font KFGQPC Uthmanic HAFS, tanpa `letterSpacing`, tanpa `TextAlign.Justify` yang merusak sambungan huruf, tanpa `fontSynthesis` tebal buatan).
 8. Terjemahan **WAJIB** disertai atribusi sumber di `AboutScreen`; Tanzil wajib diatribusikan dengan tautan.
 9. Layar yang menampilkan output AI **WAJIB** menampilkan `AiDisclaimerBanner` permanen: *"Renungan ini bantuan AI, bukan tafsir. Rujuk ulama untuk pemahaman."* Ada UI test.
 10. Nada UI dan copy: tenang, tidak menghakimi. **DILARANG** copy yang membuat bersalah ("Kamu gagal!", "Streakmu hilang!"). Contoh pengganti: "Hari ini belum sempat? Tidak apa-apa, mulai lagi kapan pun siap."

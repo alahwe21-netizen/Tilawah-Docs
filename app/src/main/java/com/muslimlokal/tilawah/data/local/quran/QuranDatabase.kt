@@ -13,7 +13,7 @@ import com.muslimlokal.tilawah.data.local.quran.entity.TranslationEntity
 
 @Database(
     entities = [SurahEntity::class, AyahEntity::class, TranslationEntity::class, AyahFtsEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class QuranDatabase : RoomDatabase() {

@@ -11,6 +11,7 @@ import com.muslimlokal.tilawah.BuildConfig
 import com.muslimlokal.tilawah.presentation.bookmark.BookmarkScreen
 import com.muslimlokal.tilawah.presentation.debug.quran.QuranRenderTestScreen
 import com.muslimlokal.tilawah.presentation.home.HomeScreen
+import com.muslimlokal.tilawah.presentation.quran.list.JuzListScreen
 import com.muslimlokal.tilawah.presentation.quran.list.SurahListScreen
 import com.muslimlokal.tilawah.presentation.quran.reader.QuranReaderScreen
 import com.muslimlokal.tilawah.presentation.quran.search.SearchScreen
@@ -34,6 +35,7 @@ fun TilawahNavHost(
         composable<HomeRoute> {
             HomeScreen(
                 onOpenSurahList = { navController.navigate(SurahListRoute) },
+                onOpenJuzList = { navController.navigate(JuzListRoute) },
                 onOpenSearch = { navController.navigate(SearchRoute) },
                 onOpenBookmarks = { navController.navigate(BookmarksRoute) },
                 onOpenSettings = { navController.navigate(SettingsRoute) },
@@ -48,10 +50,18 @@ fun TilawahNavHost(
             )
         }
 
+        composable<JuzListRoute> {
+            JuzListScreen(
+                onJuzClick = { juz -> navController.navigate(ReaderRoute(juzId = juz)) },
+                onBack = { navController.popBackStack() },
+            )
+        }
+
         composable<ReaderRoute> { backStackEntry ->
             val route = backStackEntry.toRoute<ReaderRoute>()
             QuranReaderScreen(
                 surahNumber = route.surah,
+                juzId = route.juzId,
                 onBack = { navController.popBackStack() },
             )
         }

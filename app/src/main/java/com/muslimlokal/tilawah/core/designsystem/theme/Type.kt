@@ -7,13 +7,12 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontSynthesis
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.sp
 import com.muslimlokal.tilawah.R
 
 /**
- * Tipografi dasar. Font Amiri Quran ditambahkan pada Minggu 2 (ROADMAP 2.7).
+ * Tipografi dasar. Font Quran Utsmani digunakan untuk menjaga shaping dan posisi harakat.
  */
 val TilawahTypography =
     Typography(
@@ -60,16 +59,12 @@ val TilawahTypography =
  */
 val QuranArabicTextStyle =
     TextStyle(
-        fontFamily = FontFamily(Font(R.font.amiri_quran)),
+        fontFamily = FontFamily(Font(R.font.uthmanic_hafs)),
         fontWeight = FontWeight.Normal,
         fontSynthesis = FontSynthesis.None,
-        fontSize = 28.sp,
+        fontSize = 24.sp,
         lineHeight = 56.sp,
-        lineHeightStyle =
-            LineHeightStyle(
-                alignment = LineHeightStyle.Alignment.Center,
-                trim = LineHeightStyle.Trim.None,
-            ),
-        platformStyle = PlatformTextStyle(includeFontPadding = true),
+        letterSpacing = 0.sp,
+        platformStyle = PlatformTextStyle(includeFontPadding = false),
         textDirection = TextDirection.Rtl,
     )

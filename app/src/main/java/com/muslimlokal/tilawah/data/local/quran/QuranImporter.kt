@@ -41,8 +41,21 @@ class QuranImporter
                                     assets.uthmani.map { row ->
                                         val key = row.s to row.a
                                         val simple = requireNotNull(simpleByKey[key]) { "simple-clean ${row.s}:${row.a}" }
-                                        AyahEntity(row.s, row.a, row.t, simple.t, row.b)
+                                        val location = assets.metadata.location(row.s, row.a)
+                                        check(location.juz in 1..30) { "juz tidak valid ${row.s}:${row.a}" }
+                                        check(location.halaman in 1..604) { "halaman tidak valid ${row.s}:${row.a}" }
+                                        AyahEntity(
+                                            surah = row.s,
+                                            ayah = row.a,
+                                            textUthmani = row.t,
+                                            textSimpleClean = simple.t,
+                                            bismillah = row.b,
+                                            juz = location.juz,
+                                            halaman = location.halaman,
+                                        )
                                     }
+                                check(ayahs.map { it.juz }.distinct().sorted() == (1..30).toList())
+                                check(ayahs.all { it.juz in 1..30 && it.halaman in 1..604 })
                                 val translations =
                                     assets.translations.map { row ->
                                         TranslationEntity(row.s, row.a, LANGUAGE_ID, row.t)

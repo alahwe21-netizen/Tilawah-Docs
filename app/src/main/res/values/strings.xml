@@ -7,17 +7,13 @@
     <string name="action_retry">Coba lagi</string>
     <string name="startup_preparing_mushaf">Menyiapkan mushaf…</string>
     <string name="quran_debug_title">Uji tampilan mushaf</string>
-    <string name="quran_debug_font_label">Font Arab: Amiri Quran Regular</string>
+    <string name="quran_debug_font_label">Font Arab: Uthmanic Hafs</string>
     <string name="quran_debug_reference">Surah %1$d, ayat %2$d</string>
-    <string name="quran_debug_waqaf_compare_title">Perbandingan render tanda waqaf</string>
-    <string name="quran_debug_waqaf_compare_a">A. Compose Text, font saat ini, spasi dihapus</string>
-    <string name="quran_debug_waqaf_compare_b">B. Compose Text, font rilis resmi, spasi dihapus</string>
-    <string name="quran_debug_waqaf_compare_c">C. Compose Text, font rilis resmi, teks asli</string>
-    <string name="quran_debug_waqaf_compare_d">D. TextView, font rilis resmi, teks asli, RTL</string>
 
     <string name="home_title">Tilawah</string>
     <string name="home_subtitle">Mulai dengan tenang, tanpa terburu-buru.</string>
     <string name="home_open_surah_list">Daftar surah</string>
+    <string name="home_open_juz_list">Daftar Juz</string>
     <string name="home_open_search">Pencarian</string>
     <string name="home_open_bookmarks">Bookmark</string>
     <string name="home_open_settings">Pengaturan</string>
@@ -33,6 +29,11 @@
 
     <string name="surah_list_title">Daftar surah</string>
     <string name="reader_title">Surah %1$d</string>
+    <string name="juz_list_title">Daftar Juz</string>
+    <string name="juz_list_count">%1$d Juz tersedia</string>
+    <string name="juz_item">Juz %1$d</string>
+    <string name="juz_reader_title">Juz %1$d</string>
+    <string name="reader_no_ayahs">Belum ada ayat untuk ditampilkan.</string>
     <string name="reader_font_diagnostics_title">Diagnostik font</string>
     <string name="reader_font_diagnostics_resource">Resource font</string>
     <string name="reader_font_diagnostics_size">Ukuran file (byte)</string>

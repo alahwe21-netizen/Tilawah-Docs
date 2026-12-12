@@ -62,7 +62,7 @@
 | 2.4 | Isi `manifest.json` dari output script; commit asset + file sumber mentah; **bekukan** (catat di README bahwa diff manifest wajib review manual) | 1j | 🚧 | done |
 | 2.5 | Buat entity/DAO `QuranDatabase` (Surah, Ayah, Translation, FTS), `QuranAssetReader`, `QuranImporter` (satu transaksi), `QuranIntegrityVerifier` | 5j | 🚧 | done |
 | 2.6 | `QuranAssetIntegrityTest` + `QuranIntegrityVerifierTest` + test import di Room in-memory (lihat `ARCHITECTURE.md` 9.5) | 3j | 🚧 | wip |
-| 2.7 | Unduh font **Amiri Quran** (OFL), simpan lisensi; implementasi `ArabicText` (RTL, tanpa `letterSpacing`/`maxLines`, line height longgar) | 2j | 🚧 | done |
+| 2.7 | Unduh font **KFGQPC Uthmanic HAFS** (OFL), simpan lisensi; implementasi `ArabicText` (RTL, tanpa `letterSpacing`/`maxLines`, line height longgar) | 2j | 🚧 | done |
 | 2.8 | **Layar uji sementara** (debug only): render Al-Fatihah, Ayat Kursi (Al-Baqarah 255), Al-Ikhlas, Al-Falaq, An-Nas, ayat terpanjang (Al-Baqarah 282); uji font scale 1.0/1.5/2.0, light/dark/sepia, layar kecil dan tablet | 3j | 🚧 | done |
 | 2.9 | **Verifikasi visual manual** terhadap mushaf cetak/sumber kedua: sampel minimal 10 surah pendek + 5 ayat panjang + semua ayat sajdah yang Anda pilih. Cek: harakat tidak terpotong/bergeser, tanda waqf, sambungan huruf, urutan RTL, angka ayat. Catat hasil di `docs/verification-log.md` | 3j | 🚧 | wip |
 | 2.10 | `StartupUseCase` + splash "Menyiapkan mushaf…" + `DataIntegrityErrorScreen` (alur ARCHITECTURE 9.3) | 3j | 🚧 | done |
@@ -71,7 +71,7 @@
 - [ ] 114 surah, 6.236 ayat di Room; jumlah ayat per surah cocok metadata Tanzil
 - [ ] `contentHash` dihitung dari DB = `manifest.contentHash`
 - [ ] Semua test integritas hijau di CI
-- [ ] Teks Arab tampil benar di layar uji (RTL, harakat utuh, font Amiri Quran)
+- [ ] Teks Arab tampil benar di layar uji (RTL, harakat utuh, font KFGQPC Uthmanic HAFS)
 - [ ] `verification-log.md` terisi dan Anda puas dengan hasilnya
 - [ ] Atribusi Tanzil + lisensi terjemahan tersimpan di `assets/licenses/`
 - [ ] **Status lisensi terjemahan sudah diverifikasi** (⚠️ lihat bagian 10)
@@ -193,7 +193,7 @@
 | ID | Task | Est. | Blocker | Status |
 |----|------|:----:|:-------:|:------:|
 | 8.1 | Uji **mode pesawat**: instal bersih, semua fitur FREE berjalan (checklist manual) | 2j | 🚧 | todo |
-| 8.2 | `AboutScreen`: atribusi Tanzil (dengan tautan), sumber & lisensi terjemahan, font Amiri Quran (OFL), versi data Quran (dari manifest) | 2j | 🚧 | todo |
+| 8.2 | `AboutScreen`: atribusi Tanzil (dengan tautan), sumber & lisensi terjemahan, font KFGQPC Uthmanic HAFS dengan izin distribusi, versi data Quran (dari manifest) | 2j | 🚧 | todo |
 | 8.3 | Kebijakan privasi + Terms (hosting halaman statis); Data Safety form Google Play diisi jujur (AI mengirim input ke server) | 3j | 🚧 | todo |
 | 8.4 | Performa: baseline startup, Macrobenchmark sederhana/Profile, cek memori reader, R8/ProGuard aktif (pastikan Room/Hilt/Firebase aman) | 4j | | todo |
 | 8.5 | Aksesibilitas: TalkBack di alur utama, font scale 2.0, kontras warna | 3j | | todo |
