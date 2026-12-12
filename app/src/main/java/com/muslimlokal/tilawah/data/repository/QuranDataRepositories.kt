@@ -90,11 +90,34 @@ class QuranDebugRepositoryImpl
                         val row =
                             database.ayahDao().find(surah, ayah)
                                 ?: error("ayah tidak ditemukan")
-                        DebugAyah(row.surah, row.ayah, row.textUthmani)
+                        DebugAyah(row.surah, row.ayah, row.textUthmani.sanitizeArabicTextForRender())
                     }
                 }
             }
     }
+
+private fun String.sanitizeArabicTextForRender(): String =
+    buildString(length) {
+        var index = 0
+        while (index < this@sanitizeArabicTextForRender.length) {
+            val codePoint = this@sanitizeArabicTextForRender.codePointAt(index)
+            if (codePoint !in INVISIBLE_LAYOUT_CODE_POINTS) {
+                appendCodePoint(codePoint)
+            }
+            index += Character.charCount(codePoint)
+        }
+    }
+
+private val INVISIBLE_LAYOUT_CODE_POINTS =
+    setOf(
+        0x200B,
+        0x200C,
+        0x200D,
+        0x200E,
+        0x200F,
+        0x2060,
+        0xFEFF,
+    )
 
 class QuranDebugStatusRepositoryImpl
     @Inject

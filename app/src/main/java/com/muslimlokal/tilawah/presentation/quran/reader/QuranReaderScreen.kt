@@ -9,38 +9,82 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
 import com.muslimlokal.tilawah.BuildConfig
 import com.muslimlokal.tilawah.R
-import com.muslimlokal.tilawah.core.designsystem.component.PlaceholderScreen
+import com.muslimlokal.tilawah.core.designsystem.component.ArabicText
 import com.muslimlokal.tilawah.core.designsystem.theme.QuranArabicTextStyle
 import com.muslimlokal.tilawah.core.designsystem.theme.Spacing
+import com.muslimlokal.tilawah.data.local.quran.dao.AyahDao
+import com.muslimlokal.tilawah.data.local.quran.entity.AyahEntity
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import javax.inject.Inject
 import java.security.MessageDigest
 
 @Composable
 fun QuranReaderScreen(
-    surahNumber: Int,
+    surahNumber: Int? = null,
+    juzId: Int? = null,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    viewModel: QuranReaderViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(),
 ) {
-    Column(modifier = modifier.fillMaxSize()) {
-        PlaceholderScreen(
-            title = stringResource(R.string.reader_title, surahNumber),
-            onBack = onBack,
-            modifier = Modifier.weight(1f),
+    val ayahs by viewModel.ayahs.collectAsStateWithLifecycle()
+    LaunchedEffect(surahNumber, juzId) { viewModel.load(surahNumber, juzId) }
+    Column(modifier = modifier.fillMaxSize().padding(Spacing.md)) {
+        TextButton(onClick = onBack) { Text(stringResource(R.string.action_back)) }
+        Text(
+            text = if (juzId != null) stringResource(R.string.juz_reader_title, juzId) else stringResource(R.string.reader_title, surahNumber ?: 0),
+            style = MaterialTheme.typography.titleLarge,
         )
+        LazyColumn(modifier = Modifier.weight(1f)) {
+            items(ayahs, key = { "${it.surah}:${it.ayah}" }) { ayah ->
+                ArabicText(text = ayah.textUthmani, modifier = Modifier.padding(vertical = Spacing.sm))
+            }
+        }
+        if (ayahs.isEmpty()) {
+            Text(stringResource(R.string.reader_no_ayahs), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         if (BuildConfig.DEBUG) {
             ArabicFontDiagnosticsPanel(modifier = Modifier.fillMaxWidth())
+        }
+    }
+}
+
+@HiltViewModel
+class QuranReaderViewModel @Inject constructor(private val ayahDao: AyahDao) : ViewModel() {
+    private val _ayahs = MutableStateFlow<List<AyahEntity>>(emptyList())
+    val ayahs: StateFlow<List<AyahEntity>> = _ayahs.asStateFlow()
+
+    fun load(surah: Int?, juz: Int?) {
+        viewModelScope.launch {
+            if (juz != null) {
+                ayahDao.observeByJuz(juz).collect { _ayahs.value = it }
+            } else if (surah != null) {
+                ayahDao.observeBySurah(surah).collect { _ayahs.value = it }
+            }
         }
     }
 }

@@ -1,5 +1,7 @@
 package com.muslimlokal.tilawah.core.designsystem.component
 
+import android.text.Layout
+import android.util.Log
 import android.view.View
 import android.widget.TextView
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -24,7 +26,10 @@ fun ArabicText(
 
                 // 2. Set Ukuran & Spasi (Gunakan multiplier untuk line spacing)
                 textSize = 24f * fontScale // Ukuran dasar 24sp
-                setLineSpacing(0f, 2.0f * fontScale) // Spasi baris 2x lipat
+                setLineSpacing(0f, 2.0f) // Spasi baris 2x lipat
+                breakStrategy = Layout.BREAK_STRATEGY_SIMPLE
+                hyphenationFrequency = Layout.HYPHENATION_FREQUENCY_NONE
+                textScaleX = 1.0f
 
                 // 3. Paksa RTL dan Rata Kanan
                 textDirection = View.TEXT_DIRECTION_RTL
@@ -36,6 +41,7 @@ fun ArabicText(
         },
         update = { textView ->
             // Update teks jika ada perubahan state
+            Log.d("QuranTextDebug", "Raw Text: $text")
             textView.text = text
         },
         modifier = modifier.fillMaxWidth(),

@@ -31,6 +31,7 @@ class QuranAssetReader
                     uthmani = decode(bytesByName, "quran-uthmani.json"),
                     simpleClean = decode(bytesByName, "quran-simple-clean.json"),
                     translations = decode(bytesByName, "id.indonesian.json"),
+                    metadata = context.assets.open(METADATA_ASSET).use { metadataReader.read(it) },
                 )
             }.let { result ->
                 when (result) {
@@ -49,7 +50,10 @@ class QuranAssetReader
 
         private companion object {
             private val json = Json { ignoreUnknownKeys = false }
+            private const val METADATA_ASSET = "quran/quran-data.xml"
         }
+
+        private val metadataReader = QuranMetadataReader()
     }
 
 data class QuranAssetBundle(
@@ -58,4 +62,5 @@ data class QuranAssetBundle(
     val uthmani: List<QuranAyahAsset>,
     val simpleClean: List<QuranAyahAsset>,
     val translations: List<QuranAyahAsset>,
+    val metadata: QuranMetadata,
 )

@@ -21,7 +21,10 @@ object DatabaseModule {
     @Singleton
     fun provideQuranDatabase(
         @ApplicationContext context: Context,
-    ): QuranDatabase = Room.databaseBuilder(context, QuranDatabase::class.java, "quran.db").build()
+    ): QuranDatabase =
+        Room.databaseBuilder(context, QuranDatabase::class.java, "quran.db")
+            .fallbackToDestructiveMigration()
+            .build()
 
     @Provides
     fun provideSurahDao(database: QuranDatabase): SurahDao = database.surahDao()

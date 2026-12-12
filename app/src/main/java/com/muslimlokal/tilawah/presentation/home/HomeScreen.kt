@@ -32,6 +32,7 @@ import com.muslimlokal.tilawah.presentation.debug.quran.QuranDebugStatusViewMode
 @Composable
 fun HomeScreen(
     onOpenSurahList: () -> Unit,
+    onOpenJuzList: () -> Unit,
     onOpenSearch: () -> Unit,
     onOpenBookmarks: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -43,6 +44,7 @@ fun HomeScreen(
     HomeContent(
         status = status,
         onOpenSurahList = onOpenSurahList,
+        onOpenJuzList = onOpenJuzList,
         onOpenSearch = onOpenSearch,
         onOpenBookmarks = onOpenBookmarks,
         onOpenSettings = onOpenSettings,
@@ -55,6 +57,7 @@ fun HomeScreen(
 internal fun HomeContent(
     status: QuranDebugStatusUiState,
     onOpenSurahList: () -> Unit,
+    onOpenJuzList: () -> Unit,
     onOpenSearch: () -> Unit,
     onOpenBookmarks: () -> Unit,
     onOpenSettings: () -> Unit,
@@ -79,6 +82,8 @@ internal fun HomeContent(
             }
             Spacer(modifier = Modifier.height(Spacing.xl))
             Button(onClick = onOpenSurahList, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_open_surah_list)) }
+            Spacer(modifier = Modifier.height(Spacing.sm))
+            OutlinedButton(onClick = onOpenJuzList, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_open_juz_list)) }
             Spacer(modifier = Modifier.height(Spacing.sm))
             OutlinedButton(onClick = onOpenSearch, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.home_open_search)) }
             Spacer(modifier = Modifier.height(Spacing.sm))
@@ -151,6 +156,7 @@ private fun HomeContentPreview() {
                     ),
                 ),
             onOpenSurahList = {},
+            onOpenJuzList = {},
             onOpenSearch = {},
             onOpenBookmarks = {},
             onOpenSettings = {},
