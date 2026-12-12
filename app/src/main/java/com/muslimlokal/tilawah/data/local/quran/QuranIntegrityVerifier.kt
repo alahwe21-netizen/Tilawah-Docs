@@ -24,7 +24,7 @@ class QuranIntegrityVerifier
                     val ayahCount = ayahDao.count()
                     check(surahCount == manifest.counts.surah) { "jumlah surah $surahCount" }
                     check(ayahCount == manifest.counts.ayah) { "jumlah ayat $ayahCount" }
-                    if (ayahCount == manifest.counts.ayah) {
+                    if (manifest.counts.surah == EXPECTED_SURAH_COUNT && manifest.counts.ayah == EXPECTED_AYAH_COUNT) {
                         check(ayahDao.countJuz() == 30) { "jumlah juz ${ayahDao.countJuz()}" }
                         check(ayahDao.countInvalidJuz() == 0) { "ada juz invalid" }
                         check(ayahDao.countInvalidHalaman() == 0) { "ada halaman invalid" }
@@ -38,4 +38,9 @@ class QuranIntegrityVerifier
                     }
                 }
             }
+
+        private companion object {
+            private const val EXPECTED_SURAH_COUNT = 114
+            private const val EXPECTED_AYAH_COUNT = 6236
+        }
     }
