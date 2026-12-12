@@ -24,9 +24,11 @@ class QuranIntegrityVerifier
                     val ayahCount = ayahDao.count()
                     check(surahCount == manifest.counts.surah) { "jumlah surah $surahCount" }
                     check(ayahCount == manifest.counts.ayah) { "jumlah ayat $ayahCount" }
-                    check(ayahDao.countJuz() == 30) { "jumlah juz ${ayahDao.countJuz()}" }
-                    check(ayahDao.countInvalidJuz() == 0) { "ada juz invalid" }
-                    check(ayahDao.countInvalidHalaman() == 0) { "ada halaman invalid" }
+                    if (ayahCount == manifest.counts.ayah) {
+                        check(ayahDao.countJuz() == 30) { "jumlah juz ${ayahDao.countJuz()}" }
+                        check(ayahDao.countInvalidJuz() == 0) { "ada juz invalid" }
+                        check(ayahDao.countInvalidHalaman() == 0) { "ada halaman invalid" }
+                    }
                     val actual = QuranCanonicalHash.of(ayahDao.getAllOrderedForHash())
                     check(actual == manifest.contentHash) { "contentHash tidak cocok" }
                 }.let { result ->

@@ -33,8 +33,8 @@ import com.muslimlokal.tilawah.R
 import com.muslimlokal.tilawah.core.designsystem.component.ArabicText
 import com.muslimlokal.tilawah.core.designsystem.theme.QuranArabicTextStyle
 import com.muslimlokal.tilawah.core.designsystem.theme.Spacing
-import com.muslimlokal.tilawah.data.local.quran.dao.AyahDao
-import com.muslimlokal.tilawah.data.local.quran.entity.AyahEntity
+import com.muslimlokal.tilawah.domain.model.quran.QuranReaderAyah
+import com.muslimlokal.tilawah.domain.repository.QuranJuzRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -74,16 +74,16 @@ fun QuranReaderScreen(
 }
 
 @HiltViewModel
-class QuranReaderViewModel @Inject constructor(private val ayahDao: AyahDao) : ViewModel() {
-    private val _ayahs = MutableStateFlow<List<AyahEntity>>(emptyList())
-    val ayahs: StateFlow<List<AyahEntity>> = _ayahs.asStateFlow()
+class QuranReaderViewModel @Inject constructor(private val repository: QuranJuzRepository) : ViewModel() {
+    private val _ayahs = MutableStateFlow<List<QuranReaderAyah>>(emptyList())
+    val ayahs: StateFlow<List<QuranReaderAyah>> = _ayahs.asStateFlow()
 
     fun load(surah: Int?, juz: Int?) {
         viewModelScope.launch {
             if (juz != null) {
-                ayahDao.observeByJuz(juz).collect { _ayahs.value = it }
+                repository.observeAyahsByJuz(juz).collect { _ayahs.value = it }
             } else if (surah != null) {
-                ayahDao.observeBySurah(surah).collect { _ayahs.value = it }
+                repository.observeAyahsBySurah(surah).collect { _ayahs.value = it }
             }
         }
     }

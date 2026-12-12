@@ -12,13 +12,16 @@ import com.muslimlokal.tilawah.data.local.quran.QuranImporter
 import com.muslimlokal.tilawah.data.local.quran.QuranIntegrityVerifier
 import com.muslimlokal.tilawah.data.local.quran.asset.QuranManifestProvider
 import com.muslimlokal.tilawah.domain.model.quran.DebugAyah
+import com.muslimlokal.tilawah.domain.model.quran.QuranReaderAyah
 import com.muslimlokal.tilawah.domain.model.quran.QuranDebugStatus
 import com.muslimlokal.tilawah.domain.repository.QuranDebugRepository
 import com.muslimlokal.tilawah.domain.repository.QuranDebugStatusRepository
 import com.muslimlokal.tilawah.domain.repository.QuranIntegrityRepository
+import com.muslimlokal.tilawah.domain.repository.QuranJuzRepository
 import com.muslimlokal.tilawah.domain.repository.QuranStartupRepository
 import com.muslimlokal.tilawah.domain.usecase.quran.QuranManifestVersionProvider
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
@@ -94,6 +97,23 @@ class QuranDebugRepositoryImpl
                     }
                 }
             }
+    }
+
+class QuranJuzRepositoryImpl
+    @Inject
+    constructor(
+        private val database: QuranDatabase,
+    ) : QuranJuzRepository {
+        override fun observeJuzList() = database.ayahDao().observeJuzList()
+
+        override fun observeAyahsByJuz(juz: Int) =
+            database.ayahDao().observeByJuz(juz).map { rows -> rows.map { it.toReaderAyah() } }
+
+        override fun observeAyahsBySurah(surah: Int) =
+            database.ayahDao().observeBySurah(surah).map { rows -> rows.map { it.toReaderAyah() } }
+
+        private fun com.muslimlokal.tilawah.data.local.quran.entity.AyahEntity.toReaderAyah() =
+            QuranReaderAyah(surah = surah, ayah = ayah, textUthmani = textUthmani)
     }
 
 private fun String.sanitizeArabicTextForRender(): String =

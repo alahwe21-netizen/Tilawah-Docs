@@ -21,7 +21,7 @@ import androidx.lifecycle.viewModelScope
 import com.muslimlokal.tilawah.R
 import com.muslimlokal.tilawah.core.designsystem.component.PlaceholderScreen
 import com.muslimlokal.tilawah.core.designsystem.theme.Spacing
-import com.muslimlokal.tilawah.data.local.quran.dao.AyahDao
+import com.muslimlokal.tilawah.domain.repository.QuranJuzRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,13 +30,13 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class JuzListViewModel @Inject constructor(ayahDao: AyahDao) : ViewModel() {
+class JuzListViewModel @Inject constructor(repository: QuranJuzRepository) : ViewModel() {
     private val _juz = MutableStateFlow<List<Int>>(emptyList())
     val juz: StateFlow<List<Int>> = _juz.asStateFlow()
 
     init {
         viewModelScope.launch {
-            ayahDao.observeJuzList().collect { values ->
+            repository.observeJuzList().collect { values ->
                 _juz.value = values
             }
         }
