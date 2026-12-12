@@ -1,5 +1,6 @@
 package com.muslimlokal.tilawah.core.designsystem.component
 
+import android.annotation.SuppressLint
 import android.text.Layout
 import android.util.Log
 import android.view.View
@@ -12,6 +13,7 @@ import androidx.core.content.res.ResourcesCompat
 import com.muslimlokal.tilawah.R
 
 @Composable
+@SuppressLint("WrongConstant")
 fun ArabicText(
     text: String,
     modifier: Modifier = Modifier,
