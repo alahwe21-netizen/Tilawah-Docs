@@ -23,7 +23,7 @@ object DatabaseModule {
         @ApplicationContext context: Context,
     ): QuranDatabase =
         Room.databaseBuilder(context, QuranDatabase::class.java, "quran.db")
-            .fallbackToDestructiveMigration()
+            .fallbackToDestructiveMigration(true)
             .build()
 
     @Provides
